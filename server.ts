@@ -453,6 +453,113 @@ async function startServer() {
     next();
   });
 
+  // ── Stripe Webhook Endpoint (MUST be registered BEFORE express.json() to capture raw Buffer) ──
+  const processedEventIds = new Set<string>();
+
+  app.get("/api/stripe/webhook", (req, res) => {
+    res.json({
+      status: "ok",
+      message: "SeniorEase Stripe Webhook Endpoint is active. Send POST requests with Stripe event payloads and signature header.",
+      timestamp: new Date().toISOString()
+    });
+  });
+
+  app.post(
+    "/api/stripe/webhook",
+    express.raw({ type: "application/json" }),
+    async (req, res) => {
+      const sig = req.headers["stripe-signature"] as string | undefined;
+      const webhookSecret = (process.env.STRIPE_WEBHOOKS || process.env.STRIPE_WEBHOOK_SECRET || "").trim();
+
+      if (!webhookSecret) {
+        console.error("[Stripe Webhook Error] Webhook signing secret (STRIPE_WEBHOOKS / STRIPE_WEBHOOK_SECRET) is missing or empty.");
+        return res.status(500).json({ error: "Webhook signing secret is not configured on server." });
+      }
+
+      if (!sig) {
+        console.error("[Stripe Webhook Error] Request missing 'stripe-signature' header.");
+        return res.status(400).json({ error: "Missing stripe-signature header." });
+      }
+
+      let event: Stripe.Event;
+
+      try {
+        const stripe = getStripe();
+        event = stripe.webhooks.constructEvent(req.body, sig, webhookSecret);
+      } catch (err: any) {
+        console.error(`[Stripe Webhook Error] Signature verification failed: ${err.message}`);
+        return res.status(400).send(`Webhook Signature Verification Error: ${err.message}`);
+      }
+
+      // Idempotency: avoid duplicate execution if Stripe retries
+      if (processedEventIds.has(event.id)) {
+        console.log(`[Stripe Webhook] Duplicate event ${event.id} (${event.type}) received; ignoring.`);
+        return res.status(200).json({ received: true, duplicate: true, id: event.id });
+      }
+
+      processedEventIds.add(event.id);
+      if (processedEventIds.size > 5000) {
+        const first = processedEventIds.values().next().value;
+        if (first) processedEventIds.delete(first);
+      }
+
+      console.log(`[Stripe Webhook Success] Verified signature for event: ${event.type} [ID: ${event.id}]`);
+
+      try {
+        switch (event.type) {
+          case "invoice.sent": {
+            const invoice = event.data.object as Stripe.Invoice;
+            console.log(`[Stripe Webhook] Invoice Sent: ${invoice.id} | Customer: ${invoice.customer_email || invoice.customer} | Amount: £${((invoice.amount_due || 0) / 100).toFixed(2)} | URL: ${invoice.hosted_invoice_url || "N/A"}`);
+            break;
+          }
+          case "invoice.finalized": {
+            const invoice = event.data.object as Stripe.Invoice;
+            console.log(`[Stripe Webhook] Invoice Finalized: ${invoice.id} | Customer: ${invoice.customer_email || invoice.customer} | Status: ${invoice.status} | Total: £${((invoice.total || 0) / 100).toFixed(2)}`);
+            break;
+          }
+          case "invoice.payment_failed": {
+            const invoice = event.data.object as Stripe.Invoice;
+            console.warn(`[Stripe Webhook] Invoice Payment Failed: ${invoice.id} | Customer: ${invoice.customer_email || invoice.customer} | Attempt: ${invoice.attempt_count}`);
+            break;
+          }
+          case "invoice.paid": {
+            const invoice = event.data.object as Stripe.Invoice;
+            console.log(`[Stripe Webhook] Invoice Paid: ${invoice.id} | Customer: ${invoice.customer_email || invoice.customer} | Amount Paid: £${((invoice.amount_paid || 0) / 100).toFixed(2)} | Status: ${invoice.status}`);
+            break;
+          }
+          case "checkout.session.completed": {
+            const session = event.data.object as Stripe.Checkout.Session;
+            console.log(`[Stripe Webhook] Checkout Session Completed: ${session.id} | Customer: ${session.customer_email || session.customer} | Payment Status: ${session.payment_status} | Mode: ${session.mode}`);
+            break;
+          }
+          case "customer.subscription.created": {
+            const subscription = event.data.object as Stripe.Subscription;
+            console.log(`[Stripe Webhook] Customer Subscription Created: ${subscription.id} | Customer: ${subscription.customer} | Status: ${subscription.status}`);
+            break;
+          }
+          case "customer.subscription.updated": {
+            const subscription = event.data.object as Stripe.Subscription;
+            console.log(`[Stripe Webhook] Customer Subscription Updated: ${subscription.id} | Customer: ${subscription.customer} | Status: ${subscription.status} | CancelAtPeriodEnd: ${subscription.cancel_at_period_end}`);
+            break;
+          }
+          case "customer.subscription.deleted": {
+            const subscription = event.data.object as Stripe.Subscription;
+            console.log(`[Stripe Webhook] Customer Subscription Deleted: ${subscription.id} | Customer: ${subscription.customer} | Status: ${subscription.status}`);
+            break;
+          }
+          default: {
+            console.log(`[Stripe Webhook] Event ${event.type} [ID: ${event.id}] received & acknowledged.`);
+            break;
+          }
+        }
+      } catch (handlerErr: any) {
+        console.error(`[Stripe Webhook Error] Error processing event ${event.id} (${event.type}):`, handlerErr.message);
+      }
+
+      return res.status(200).json({ received: true, id: event.id, type: event.type });
+    }
+  );
+
   app.use(express.json());
 
   // ── API Routes ────────────────────────────────────────────────────────────
