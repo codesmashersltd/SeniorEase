@@ -682,14 +682,54 @@ export default function AdminDashboard() {
     }
   };
 
+  const getCustomerPlanDetails = (cust: any) => {
+    if (!cust) return { planName: 'Family Care', planPrice: '£29.99', displayPlan: 'Family Care (£29.99/mo)' };
+    
+    let rawPlan = (cust.plan || cust.subscriptionPlan || cust.planName || '').trim();
+    let rawPrice = (cust.price || cust.amount || cust.planPrice || '').trim();
+
+    // If price is not directly present, extract from plan string or deduce by plan tier
+    if (!rawPrice) {
+      const priceMatch = rawPlan.match(/£\s*(\d+(\.\d{2})?)/);
+      if (priceMatch) {
+        rawPrice = `£${priceMatch[1]}`;
+      } else if (rawPlan.toLowerCase().includes('family')) {
+        rawPrice = '£29.99';
+      } else if (rawPlan.toLowerCase().includes('plus')) {
+        rawPrice = '£17.99';
+      } else if (rawPlan.toLowerCase().includes('essential')) {
+        rawPrice = '£9.99';
+      } else if (cust.message && cust.message.includes('at £')) {
+        const match = cust.message.match(/at\s+(£[0-9.]+)/);
+        if (match) rawPrice = match[1];
+      } else {
+        rawPrice = '£29.99';
+      }
+    }
+
+    if (rawPrice && !rawPrice.startsWith('£')) {
+      rawPrice = `£${rawPrice}`;
+    }
+
+    let planName = rawPlan || 'Family Care';
+    let displayPlan = rawPlan;
+    if (!displayPlan) {
+      displayPlan = `${planName} (${rawPrice}/mo)`;
+    } else if (!displayPlan.includes('£')) {
+      displayPlan = `${displayPlan} (${rawPrice}/mo)`;
+    }
+
+    return { planName, planPrice: rawPrice, displayPlan };
+  };
+
   const generateDisputeText = (cust: any) => {
     if (!cust) return '';
     const name = cust.name || cust.customerName || 'Valued Customer';
     const id = cust.id || cust.customerId || 'N/A';
     const email = cust.email || 'N/A';
     const phone = cust.phone || 'N/A';
-    const plan = cust.plan || 'SeniorEase Plus Membership (£17.99/month)';
     const status = cust.status || 'Active';
+    const { planName, planPrice, displayPlan } = getCustomerPlanDetails(cust);
     const regTime = cust.createdAt?.seconds 
       ? new Date(cust.createdAt.seconds * 1000).toUTCString() 
       : (cust.timestamp?.seconds ? new Date(cust.timestamp.seconds * 1000).toUTCString() : 'Active System Record');
@@ -718,7 +758,7 @@ Full Customer Name: ${name}
 Unique Customer ID: ${id}
 Email Address: ${email}
 Phone Number: ${phone}
-Subscription Plan: ${plan}
+Subscription Plan: ${displayPlan}
 Account Status: ${status}
 Registration Timestamp: ${regTime}
 
@@ -727,13 +767,13 @@ Registration Timestamp: ${regTime}
 ------------------------------------------------------------
 - Explicit Affirmative Consent: RECORDED AT SIGN-UP
 - Agreed Terms: Customer agreed to SeniorEase Terms & Conditions, Privacy Policy, and Recurring Payment Mandate.
-- Cancellation Policy: Statutory 14-day cancellation window & continuous service notice provided under UK Consumer Contracts Regulations 2013 and Bacs Direct Debit Guarantee.
+- Cancellation Policy: Statutory 14-day cancellation window & continuous service notice provided under UK Consumer Contracts Regulations 2013 and Bacs Direct Debit Guarantee (${planPrice}/month).
 - Service Provisioning: Digital learning portal, senior phone & tablet technical assistance, and scam prevention guides were provisioned immediately upon account registration.
 
 ------------------------------------------------------------
 3. INVOICE & RECEIPT BREAKDOWN
 ------------------------------------------------------------
-${customerTx.length > 0 ? customerTx.map((tx: any, idx: number) => `[Invoice #${tx.invoiceId || idx+1}] Date: ${tx.date?.seconds ? new Date(tx.date.seconds * 1000).toLocaleDateString('en-GB') : 'Initial Signup'} | Amount: ${tx.amount || '£17.99'} | Method: ${tx.method || 'Direct Debit / Card'} | Status: ${tx.status || 'Paid'}`).join('\n') : `[Primary Invoice #INV-${id}-01] Date: ${regTime} | Amount: £17.99 | Plan: ${plan} | Status: Paid (Recurring)`}
+${customerTx.length > 0 ? customerTx.map((tx: any, idx: number) => `[Invoice #${tx.invoiceId || idx+1}] Date: ${tx.date?.seconds ? new Date(tx.date.seconds * 1000).toLocaleDateString('en-GB') : 'Initial Signup'} | Amount: ${tx.amount || planPrice} | Method: ${tx.method || 'Direct Debit / Card'} | Status: ${tx.status || 'Paid'}`).join('\n') : `[Primary Invoice #INV-${id}-01] Date: ${regTime} | Amount: ${planPrice} | Plan: ${displayPlan} | Status: Paid (Recurring)`}
 
 ------------------------------------------------------------
 4. AUDIT TRAIL & SYSTEM ACCESS LOGS
@@ -913,8 +953,10 @@ This evidence bundle certifies that the digital subscription services were reque
                             alert('Please enter a Unique Customer ID.');
                             return;
                           }
-                          const found = data.customers.find((c: any) => c.id?.toLowerCase() === evidenceSearchId.trim().toLowerCase() || c.customerId?.toLowerCase() === evidenceSearchId.trim().toLowerCase()) ||
-                                        data.newJoinees.find((j: any) => j.customerId?.toLowerCase() === evidenceSearchId.trim().toLowerCase());
+                          const searchVal = evidenceSearchId.trim().toLowerCase();
+                          const found = data.customers.find((c: any) => c.id?.toLowerCase() === searchVal || c.customerId?.toLowerCase() === searchVal || c.email?.toLowerCase() === searchVal) ||
+                                        data.newJoinees.find((j: any) => j.customerId?.toLowerCase() === searchVal || j.id?.toLowerCase() === searchVal || j.email?.toLowerCase() === searchVal) ||
+                                        data.tickets.find((t: any) => t.ticketId?.toLowerCase() === searchVal || t.id?.toLowerCase() === searchVal || t.email?.toLowerCase() === searchVal);
                           if (found) {
                             setEvidenceCustomer(found);
                           } else {
@@ -923,7 +965,8 @@ This evidence bundle certifies that the digital subscription services were reque
                               id: evidenceSearchId.toUpperCase(),
                               name: 'Customer Account',
                               email: 'customer@seniorease.com',
-                              plan: 'SeniorEase Plus Membership (£17.99/mo)',
+                              plan: 'Family Care (£29.99/mo)',
+                              price: '£29.99',
                               status: 'Active',
                               createdAt: { seconds: Math.floor(Date.now() / 1000) }
                             });
@@ -1988,7 +2031,7 @@ This evidence bundle certifies that the digital subscription services were reque
                         </div>
                         <div>
                           <span className="text-slate-400 font-semibold block">Subscription Plan</span>
-                          <span className="font-bold text-slate-900">{evidenceCustomer.plan || 'SeniorEase Plus (£17.99/mo)'}</span>
+                          <span className="font-bold text-slate-900">{evidenceCustomer.plan || getCustomerPlanDetails(evidenceCustomer).displayPlan}</span>
                         </div>
                         <div>
                           <span className="text-slate-400 font-semibold block">Registration Date & Time</span>
@@ -2019,7 +2062,7 @@ This evidence bundle certifies that the digital subscription services were reque
                           <Shield size={16} className="text-teal-600 shrink-0 mt-0.5" />
                           <div>
                             <span className="font-bold text-slate-900 block">UK Consumer Rights & Direct Debit Mandate:</span>
-                            Customer was explicitly informed of the £17.99/month recurring billing frequency, statutory 14-day cancellation window under UK Consumer Contracts Regulations 2013, and clear digital cancellation instructions via dashboard and support@seniorease.com.
+                            Customer was explicitly informed of the {getCustomerPlanDetails(evidenceCustomer).planPrice}/month recurring billing frequency, statutory 14-day cancellation window under UK Consumer Contracts Regulations 2013, and clear digital cancellation instructions via dashboard and support@seniorease.com.
                           </div>
                         </div>
                       </div>
@@ -2045,6 +2088,7 @@ This evidence bundle certifies that the digital subscription services were reque
                           </thead>
                           <tbody className="divide-y divide-slate-100">
                             {(() => {
+                              const planInfo = getCustomerPlanDetails(evidenceCustomer);
                               const custTx = data.transactions.filter((t: any) => 
                                 (t.customerId && t.customerId === (evidenceCustomer.id || evidenceCustomer.customerId)) ||
                                 (t.customerName && t.customerName?.toLowerCase() === (evidenceCustomer.name || evidenceCustomer.customerName)?.toLowerCase())
@@ -2055,8 +2099,8 @@ This evidence bundle certifies that the digital subscription services were reque
                                   <tr key={tx.id || idx}>
                                     <td className="p-3 font-mono font-bold text-slate-800">{tx.invoiceId || `INV-${evidenceCustomer.id || '01'}-${idx+1}`}</td>
                                     <td className="p-3">{tx.date?.seconds ? new Date(tx.date.seconds * 1000).toLocaleDateString('en-GB') : 'Initial Signup'}</td>
-                                    <td className="p-3">{tx.description || evidenceCustomer.plan || 'SeniorEase Plus Membership'}</td>
-                                    <td className="p-3 font-bold text-slate-900">{tx.amount || '£17.99'}</td>
+                                    <td className="p-3">{tx.description || evidenceCustomer.plan || planInfo.planName}</td>
+                                    <td className="p-3 font-bold text-slate-900">{tx.amount || planInfo.planPrice}</td>
                                     <td className="p-3">{tx.method || 'Direct Debit / Card'}</td>
                                     <td className="p-3 text-right">
                                       <span className="bg-emerald-50 text-emerald-700 font-bold px-2 py-0.5 rounded text-[10px]">
@@ -2069,14 +2113,14 @@ This evidence bundle certifies that the digital subscription services were reque
 
                               return (
                                 <tr>
-                                  <td className="p-3 font-mono font-bold text-slate-800">INV-SE-{(evidenceCustomer.id || '999').slice(-6)}</td>
+                                  <td className="p-3 font-mono font-bold text-slate-800">INV-SE-{(evidenceCustomer.id || evidenceCustomer.customerId || '999').replace(/^SE-/, '')}</td>
                                   <td className="p-3">
                                     {evidenceCustomer.createdAt?.seconds 
                                       ? new Date(evidenceCustomer.createdAt.seconds * 1000).toLocaleDateString('en-GB') 
                                       : new Date().toLocaleDateString('en-GB')}
                                   </td>
-                                  <td className="p-3">{evidenceCustomer.plan || 'SeniorEase Plus Membership'}</td>
-                                  <td className="p-3 font-bold text-slate-900">£17.99</td>
+                                  <td className="p-3">{evidenceCustomer.plan || planInfo.planName}</td>
+                                  <td className="p-3 font-bold text-slate-900">{planInfo.planPrice}</td>
                                   <td className="p-3">Bacs Direct Debit / Card</td>
                                   <td className="p-3 text-right">
                                     <span className="bg-emerald-50 text-emerald-700 font-bold px-2 py-0.5 rounded text-[10px]">
