@@ -794,6 +794,184 @@ This evidence bundle certifies that the digital subscription services were reque
     setTimeout(() => setCopiedEvidenceSummary(false), 2500);
   };
 
+  const handlePrintEvidence = () => {
+    const contentEl = document.getElementById('evidence-modal-content');
+    if (!contentEl) {
+      window.print();
+      return;
+    }
+
+    // Remove any previously created print iframes
+    const oldIframe = document.getElementById('evidence-print-iframe');
+    if (oldIframe) {
+      oldIframe.remove();
+    }
+
+    const iframe = document.createElement('iframe');
+    iframe.id = 'evidence-print-iframe';
+    iframe.style.position = 'fixed';
+    iframe.style.right = '0';
+    iframe.style.bottom = '0';
+    iframe.style.width = '0';
+    iframe.style.height = '0';
+    iframe.style.border = '0';
+    document.body.appendChild(iframe);
+
+    const doc = iframe.contentWindow?.document || iframe.contentDocument;
+    if (!doc) {
+      window.print();
+      return;
+    }
+
+    const customerId = evidenceCustomer?.id || evidenceCustomer?.customerId || 'DISPUTE';
+
+    doc.open();
+    doc.write(`
+      <!DOCTYPE html>
+      <html>
+        <head>
+          <title>SeniorEase_Evidence_Package_${customerId.replace(/[^a-zA-Z0-9_-]/g, '')}</title>
+          <meta charset="utf-8" />
+          <link rel="preconnect" href="https://fonts.googleapis.com">
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+          <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+          <style>
+            @page {
+              size: A4 portrait;
+              margin: 10mm 12mm;
+            }
+            * {
+              box-sizing: border-box;
+              -webkit-print-color-adjust: exact !important;
+              print-color-adjust: exact !important;
+            }
+            body {
+              margin: 0;
+              padding: 0;
+              font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+              color: #0f172a;
+              background: #ffffff;
+              font-size: 11px;
+              line-height: 1.4;
+            }
+            #evidence-modal-content {
+              padding: 0 !important;
+              margin: 0 !important;
+              overflow: visible !important;
+              max-height: none !important;
+            }
+            .grid { display: grid; }
+            .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+            .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            @media (min-width: 640px) {
+              .sm\\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+              .sm\\:flex-row { flex-direction: row; }
+              .sm\\:items-center { align-items: center; }
+            }
+            @media (min-width: 768px) {
+              .md\\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            }
+            .gap-2 { gap: 0.5rem; }
+            .gap-3 { gap: 0.75rem; }
+            .gap-4 { gap: 0.85rem; }
+            .flex { display: flex; }
+            .flex-col { flex-direction: column; }
+            .items-center { align-items: center; }
+            .items-start { align-items: flex-start; }
+            .justify-between { justify-content: space-between; }
+            .font-bold { font-weight: 700; }
+            .font-black { font-weight: 900; }
+            .font-semibold { font-weight: 600; }
+            .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+            .font-display { font-family: 'Outfit', sans-serif; }
+            .font-serif { font-family: Georgia, Cambria, 'Times New Roman', Times, serif; }
+            .text-slate-900 { color: #0f172a; }
+            .text-slate-800 { color: #1e293b; }
+            .text-slate-700 { color: #334155; }
+            .text-slate-600 { color: #475569; }
+            .text-slate-500 { color: #64748b; }
+            .text-slate-400 { color: #94a3b8; }
+            .text-teal-600 { color: #0d9488; }
+            .text-teal-700 { color: #0f766e; }
+            .text-teal-800 { color: #115e59; }
+            .text-teal-400 { color: #2dd4bf; }
+            .text-emerald-600 { color: #059669; }
+            .text-emerald-700 { color: #047857; }
+            .bg-white { background-color: #ffffff; }
+            .bg-slate-50 { background-color: #f8fafc; }
+            .bg-slate-100 { background-color: #f1f5f9; }
+            .bg-teal-50 { background-color: #f0fdfa; }
+            .bg-emerald-50 { background-color: #ecfdf5; }
+            .border { border-width: 1px; border-style: solid; }
+            .border-slate-100 { border-color: #f1f5f9; }
+            .border-slate-200 { border-color: #e2e8f0; }
+            .border-teal-100 { border-color: #ccfbf1; }
+            .border-teal-200 { border-color: #99f6e4; }
+            .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+            .border-t { border-top-width: 1px; border-top-style: solid; }
+            .rounded-xl { border-radius: 0.6rem; }
+            .rounded-2xl { border-radius: 0.85rem; }
+            .rounded { border-radius: 0.25rem; }
+            .p-3 { padding: 0.6rem; }
+            .p-4 { padding: 0.75rem; }
+            .p-5 { padding: 0.85rem; }
+            .pb-6 { padding-bottom: 0.85rem; }
+            .pt-4 { padding-top: 0.6rem; }
+            .pt-6 { padding-top: 0.75rem; }
+            .mt-1 { margin-top: 0.25rem; }
+            .mt-2 { margin-top: 0.5rem; }
+            .mt-3 { margin-top: 0.6rem; }
+            .mt-6 { margin-top: 0.75rem; }
+            .mb-2 { margin-bottom: 0.35rem; }
+            .mb-3 { margin-bottom: 0.5rem; }
+            .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+            .py-0\\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+            .space-y-6 > * + * { margin-top: 0.85rem; }
+            .space-y-2 > * + * { margin-top: 0.4rem; }
+            .w-full { width: 100%; }
+            .w-6 { width: 1.5rem; }
+            .h-6 { height: 1.5rem; }
+            .text-left { text-align: left; }
+            .text-right { text-align: right; }
+            .text-center { text-align: center; }
+            .text-xs { font-size: 11px; }
+            .text-sm { font-size: 12px; }
+            .text-xl { font-size: 18px; }
+            .text-\\[10px\\] { font-size: 9.5px; }
+            .uppercase { text-transform: uppercase; }
+            .tracking-wider { letter-spacing: 0.05em; }
+            .tracking-widest { letter-spacing: 0.1em; }
+            .tracking-tight { letter-spacing: -0.025em; }
+            .leading-relaxed { line-height: 1.4; }
+            .italic { font-style: italic; }
+            .block { display: block; }
+            .inline-block { display: inline-block; }
+            .shrink-0 { flex-shrink: 0; }
+            table { width: 100%; border-collapse: collapse; }
+            th, td { padding: 6px 10px; border-bottom: 1px solid #e2e8f0; font-size: 10.5px; }
+            th { background-color: #f1f5f9; color: #475569; font-weight: 700; text-align: left; }
+            .divide-y > * + * { border-top: 1px solid #f1f5f9; }
+            .no-print { display: none !important; }
+            svg { display: inline-block; vertical-align: middle; }
+          </style>
+        </head>
+        <body>
+          ${contentEl.outerHTML}
+        </body>
+      </html>
+    `);
+    doc.close();
+
+    setTimeout(() => {
+      iframe.contentWindow?.focus();
+      iframe.contentWindow?.print();
+      setTimeout(() => {
+        iframe.remove();
+      }, 3000);
+    }, 250);
+  };
+
   const stats = [
     { label: 'Total Customers', value: data.customers.length, trend: '+12%', icon: Users, color: 'text-teal-600', bg: 'bg-teal-50' },
     { label: 'Pending Tickets', value: data.tickets.filter((t: any) => t.status === 'Open' || t.status === 'Pending' || t.status === 'In Progress').length, trend: '-5%', icon: AlertCircle, color: 'text-orange-600', bg: 'bg-orange-100/50' },
@@ -1925,27 +2103,59 @@ This evidence bundle certifies that the digital subscription services were reque
           {/* 1-Click Stripe Dispute Evidence Package Popup Modal */}
           <AnimatePresence>
             {evidenceCustomer && (
-              <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm overflow-y-auto">
+              <div className="evidence-modal-overlay fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm overflow-y-auto">
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95, y: 10 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95, y: 10 }}
-                  className="bg-white rounded-3xl shadow-2xl max-w-3xl w-full overflow-hidden border border-gray-200 flex flex-col max-h-[92vh] my-auto text-slate-900"
+                  className="evidence-modal-card bg-white rounded-3xl shadow-2xl max-w-3xl w-full overflow-hidden border border-gray-200 flex flex-col max-h-[92vh] my-auto text-slate-900"
                 >
                   {/* Print Styles inline */}
                   <style>{`
                     @media print {
-                      body * { visibility: hidden !important; }
-                      #evidence-modal-content, #evidence-modal-content * { visibility: visible !important; }
-                      #evidence-modal-content {
-                        position: absolute !important;
-                        left: 0 !important;
-                        top: 0 !important;
-                        width: 100% !important;
-                        padding: 20px !important;
-                        background: white !important;
-                        color: black !important;
+                      html, body {
+                        margin: 0 !important;
+                        padding: 0 !important;
+                        background: #ffffff !important;
+                        height: auto !important;
+                        overflow: visible !important;
+                      }
+                      body > * {
+                        display: none !important;
+                      }
+                      #root {
+                        display: block !important;
+                        height: auto !important;
+                      }
+                      .evidence-modal-overlay {
+                        position: static !important;
+                        inset: auto !important;
+                        padding: 0 !important;
+                        background: transparent !important;
+                        display: block !important;
+                        height: auto !important;
+                        overflow: visible !important;
+                      }
+                      .evidence-modal-card {
+                        position: static !important;
                         box-shadow: none !important;
+                        border: none !important;
+                        max-height: none !important;
+                        max-width: 100% !important;
+                        width: 100% !important;
+                        border-radius: 0 !important;
+                        margin: 0 !important;
+                        display: block !important;
+                      }
+                      #evidence-modal-content {
+                        position: static !important;
+                        max-height: none !important;
+                        overflow: visible !important;
+                        padding: 0 !important;
+                        width: 100% !important;
+                        display: block !important;
+                        page-break-after: avoid !important;
+                        page-break-inside: avoid !important;
                       }
                       .no-print { display: none !important; }
                     }
@@ -2209,7 +2419,7 @@ This evidence bundle certifies that the digital subscription services were reque
                         {copiedEvidenceSummary ? 'Summary Copied!' : 'Copy Text Summary'}
                       </button>
                       <button
-                        onClick={() => window.print()}
+                        onClick={handlePrintEvidence}
                         className="px-5 py-2.5 rounded-xl bg-teal-600 text-white text-xs font-bold hover:bg-teal-700 transition-all shadow-md shadow-teal-600/20 flex items-center gap-2 cursor-pointer"
                       >
                         <Printer size={16} />
