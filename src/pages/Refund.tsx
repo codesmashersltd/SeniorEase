@@ -34,9 +34,9 @@ export default function Refund() {
           <section>
             <h2 className="text-2xl font-bold text-gray-900 mb-4">2. Cancelling a Subscription</h2>
             <ul className="list-disc pl-6 space-y-2">
-              <li>You may cancel your subscription at any time by emailing <a href="mailto:support@seniorease.com" className="text-teal-600 hover:underline font-medium">support@seniorease.com</a>, calling <a href="tel:+443304010019" className="text-teal-600 hover:underline font-medium">+44 (0) 330 401 0019</a>, or through your account dashboard (once available).</li>
-              <li>Cancellations take effect at the end of the current paid billing period. You will continue to have access to your Services until that date, and no further payments will be taken afterward.</li>
-              <li>We do not charge cancellation fees.</li>
+              <li>You may cancel your subscription at any time by logging into your <strong className="text-gray-900">My Account</strong> dashboard, emailing <a href="mailto:support@seniorease.com" className="text-teal-600 hover:underline font-medium">support@seniorease.com</a>, or calling <a href="tel:+443304010019" className="text-teal-600 hover:underline font-medium">+44 (0) 330 401 0019</a>.</li>
+              <li>Cancellations are confirmed promptly and take effect at the end of your current paid billing period. You will continue to have full access to your Services until that date, and no further payments will be taken afterward (any recurring card billing or Stripe BACS Direct Debit mandate is cancelled so no future collections occur).</li>
+              <li>SeniorEase operates on flexible month-to-month plans with no minimum-term lock-in contracts and no cancellation fees.</li>
             </ul>
           </section>
 
@@ -104,14 +104,6 @@ export default function Refund() {
             </p>
           </section>
 
-          <hr className="border-gray-200" />
-
-          {/* Internal note box */}
-          <div className="bg-amber-50/80 border border-amber-200/80 p-5 rounded-2xl text-amber-900 text-sm italic">
-            <p className="margin-0">
-              [Internal note: confirm final cancellation cut-off timing (billing-period-end vs. immediate) and any minimum-term contract terms with the pricing team before publishing, so this matches the actual plans listed on /pricing.]
-            </p>
-          </div>
 
           <hr className="border-gray-200" />
 

@@ -1491,12 +1491,12 @@ export default function MyAccount() {
               
               <h3 className="text-2xl font-bold text-gray-900 mb-4">Cancel Subscription?</h3>
               <p className="text-gray-600 mb-6 leading-relaxed">
-                Are you sure you want to cancel your subscription? You will lose access to our support services at the end of your current billing period.
+                Are you sure you want to cancel your subscription? Your cancellation will take effect at the end of your current paid billing period—you will continue to have access until that date, and no further payments will be taken afterward.
               </p>
               
               <div className="bg-amber-50 border border-amber-200 p-4 rounded-xl mb-8">
-                <p className="text-amber-800 font-medium text-center">
-                  The Refund amount will be process in next 3 days.
+                <p className="text-amber-800 font-medium text-center text-sm">
+                  If you are cancelling within the 14-day statutory cooling-off period, any eligible refund will be processed to your original payment method within 5–10 business days.
                 </p>
               </div>
               

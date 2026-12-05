@@ -62,7 +62,7 @@ export default function Terms() {
             <ul className="list-disc pl-6 space-y-2">
               <li>Current pricing plans are published on our <Link to="/pricing" className="text-teal-600 hover:underline font-medium">Pricing page</Link> and form part of these Terms.</li>
               <li>Payments are processed securely through Stripe. SeniorEase does not store full payment card details.</li>
-              <li>Subscriptions renew automatically at the end of each billing cycle (monthly or annual, as selected) unless cancelled in accordance with our <Link to="/refund" className="text-teal-600 hover:underline font-medium">Refund & Cancellation Policy</Link>.</li>
+              <li>Subscriptions are billed monthly and renew automatically at the end of each monthly billing period unless cancelled in accordance with our <Link to="/refund" className="text-teal-600 hover:underline font-medium">Refund & Cancellation Policy</Link>. There are no minimum-term lock-in contracts or cancellation fees.</li>
               <li>We reserve the right to change subscription pricing with at least 30 days' written notice before the change takes effect for existing subscribers.</li>
             </ul>
           </section>
@@ -71,8 +71,11 @@ export default function Terms() {
 
           <section>
             <h2 className="text-2xl font-bold text-gray-900 mb-4">4. Cancellations and Refunds</h2>
+            <p className="mb-3">
+              You may cancel your subscription at any time through your My Account dashboard, by emailing <a href="mailto:support@seniorease.com" className="text-teal-600 hover:underline font-medium">support@seniorease.com</a>, or by calling <a href="tel:+443304010019" className="text-teal-600 hover:underline font-medium">+44 (0) 330 401 0019</a>, with zero cancellation fees. Unless you are exercising your 14-day statutory cooling-off right, cancellations take effect at the end of your current paid billing period—you retain full access until that date, and no further recurring payments will be taken afterward.
+            </p>
             <p>
-              Cancellation and refund terms are set out in full in our separate <Link to="/refund" className="text-teal-600 hover:underline font-medium">Refund & Cancellation Policy</Link>, which forms part of these Terms.
+              Full cancellation and refund terms—including the 14-day cooling-off period under the UK Consumer Contracts Regulations 2013—are set out in our separate <Link to="/refund" className="text-teal-600 hover:underline font-medium">Refund & Cancellation Policy</Link>, which forms part of these Terms.
             </p>
           </section>
 

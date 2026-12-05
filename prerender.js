@@ -345,7 +345,7 @@ const routes = [
             </div>
             <div style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0;">
               <h3 style="color: #0d9488; margin-top: 0; font-weight: bold;">Can I cancel or change plans?</h3>
-              <p style="color: #475569; margin-bottom: 0;">Yes, absolutely! You can cancel, upgrade, or downgrade your subscription at any time. Simply sign into your dashboard, click "Cancel Subscription", or email support@senioreease.com and we will take care of it immediately.</p>
+              <p style="color: #475569; margin-bottom: 0;">Yes, absolutely! You can cancel, upgrade, or downgrade your subscription at any time. Simply sign into your My Account dashboard, click "Cancel Subscription", email support@seniorease.com, or call +44 (0) 330 401 0019. Cancellations take effect at the end of your current paid billing period, so you retain full access until that date and no further payments will be taken.</p>
             </div>
             <div style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0;">
               <h3 style="color: #0d9488; margin-top: 0; font-weight: bold;">Who is this service designed for?</h3>
@@ -363,7 +363,7 @@ const routes = [
             </div>
             <div style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0;">
               <h3 style="color: #0d9488; margin-top: 0; font-weight: bold;">How do I cancel my subscription and Direct Debit?</h3>
-              <p style="color: #475569; margin-bottom: 0;">Cancelling your subscription is simple, transparent, and hassle-free. You can cancel at any time through your SeniorEase online account dashboard or by emailing our customer support team at support@senioreease.com. When your subscription is cancelled, we immediately cancel your GoCardless Direct Debit mandate so no further automated billing occurs. Furthermore, you retain the absolute right under UK banking rules to cancel the Direct Debit instruction directly with your bank or building society at any time.</p>
+              <p style="color: #475569; margin-bottom: 0;">Cancelling your subscription is simple, transparent, and hassle-free. You can cancel at any time through your SeniorEase My Account dashboard, by emailing support@seniorease.com, or by calling +44 (0) 330 401 0019. Cancellations take effect at the end of your current paid billing period (with full access until that date), and we cancel your Stripe Bacs Direct Debit mandate so no further automated payments are taken afterward. Furthermore, you retain the absolute right under UK banking rules to cancel the Direct Debit instruction directly with your bank or building society at any time.</p>
             </div>
             <div style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0;">
               <h3 style="color: #0d9488; margin-top: 0; font-weight: bold;">Will I receive advance notice before collections?</h3>
@@ -443,11 +443,11 @@ const routes = [
           <ul>
             <li>Current pricing plans are published on our Pricing page and form part of these Terms.</li>
             <li>Payments are processed securely through Stripe. SeniorEase does not store full payment card details.</li>
-            <li>Subscriptions renew automatically at the end of each billing cycle (monthly or annual, as selected) unless cancelled in accordance with our Refund & Cancellation Policy.</li>
+            <li>Subscriptions are billed monthly and renew automatically at the end of each monthly billing period unless cancelled in accordance with our Refund & Cancellation Policy. There are no minimum-term lock-in contracts or cancellation fees.</li>
             <li>We reserve the right to change subscription pricing with at least 30 days' written notice before the change takes effect for existing subscribers.</li>
           </ul>
           <h2>4. Cancellations and Refunds</h2>
-          <p>Cancellation and refund terms are set out in full in our separate Refund & Cancellation Policy, which forms part of these Terms.</p>
+          <p>You may cancel your subscription at any time through your My Account dashboard, by emailing support@seniorease.com, or by calling +44 (0) 330 401 0019, with zero cancellation fees. Unless you are exercising your 14-day statutory cooling-off right, cancellations take effect at the end of your current paid billing period—you retain full access until that date, and no further recurring payments will be taken afterward. Full cancellation and refund terms are set out in our separate Refund & Cancellation Policy, which forms part of these Terms.</p>
           <h2>5. Customer Responsibilities</h2>
           <p>You agree to:</p>
           <ul>
@@ -583,9 +583,9 @@ const routes = [
           <p>Our free introductory call carries no charge and no obligation to continue. No refund is applicable as no payment is taken.</p>
           <h2>2. Cancelling a Subscription</h2>
           <ul>
-            <li>You may cancel your subscription at any time by emailing support@senioreease.com, calling +44 (0) 330 401 0019, or through your account dashboard (once available).</li>
-            <li>Cancellations take effect at the end of the current paid billing period. You will continue to have access to your Services until that date, and no further payments will be taken afterward.</li>
-            <li>We do not charge cancellation fees.</li>
+            <li>You may cancel your subscription at any time by logging into your My Account dashboard, emailing support@seniorease.com, or calling +44 (0) 330 401 0019.</li>
+            <li>Cancellations are confirmed promptly and take effect at the end of your current paid billing period. You will continue to have full access to your Services until that date, and no further payments will be taken afterward (any recurring card billing or Stripe BACS Direct Debit mandate is cancelled so no future collections occur).</li>
+            <li>SeniorEase operates on flexible month-to-month plans with no minimum-term lock-in contracts and no cancellation fees.</li>
           </ul>
           <h2>3. Cooling-Off Period (Right to Cancel)</h2>
           <p>In line with the UK Consumer Contracts Regulations 2013, if you are a consumer purchasing a subscription remotely (e.g. online or by phone), you have the right to cancel within <strong>14 days</strong> of your purchase for a full refund, provided the Service has not been fully delivered within that period with your express consent to begin immediately.</p>
@@ -611,9 +611,6 @@ const routes = [
           <p>If you believe a charge is incorrect, please contact us first at support@senioreease.com before raising a dispute with your bank or card provider — most issues can be resolved directly and more quickly this way. We aim to acknowledge all billing queries within 2 business days.</p>
           <h2>8. Changes to This Policy</h2>
           <p>We may update this policy from time to time. Any changes will be posted on this page with a revised effective date, and material changes affecting existing subscribers will be communicated by email at least 14 days in advance.</p>
-          <div style="background: #fffbeb; border: 1px solid #fde68a; padding: 15px; border-radius: 12px; margin-top: 30px; font-style: italic; color: #92400e; font-size: 0.9rem;">
-            [Internal note: confirm final cancellation cut-off timing (billing-period-end vs. immediate) and any minimum-term contract terms with the pricing team before publishing, so this matches the actual plans listed on /pricing.]
-          </div>
         </main>
         ${footerHTML}
       </div>
