@@ -92,7 +92,7 @@ const routes = [
             </div>
             <div style="background: white; padding: 30px; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
               <h3 style="color: #0d9488; margin-top: 0; font-size: 1.3rem;">Family Notifications</h3>
-              <p style="color: #475569; margin-bottom: 0;">With the customer's permission, we keep families updated on the training logs and learning progress of their loved ones for extra reassurance.</p>
+              <p style="color: #475569; margin-bottom: 0;">With the customer's explicit permission, we keep nominated family members updated on training progress and learning activities, providing additional reassurance while respecting individual privacy.</p>
             </div>
           </div>
         </main>
@@ -377,7 +377,7 @@ const routes = [
             </div>
             <div style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0;">
               <h3 style="color: #0d9488; margin-top: 0; font-weight: bold;">How do I cancel my subscription vs cancelling Direct Debit at my bank?</h3>
-              <p style="color: #475569; margin-bottom: 0;">Cancelling your SeniorEase subscription (via your My Account dashboard, emailing support@senioreease.com, or calling +44 (0) 330 401 0019) ends your membership at the end of your current paid billing period. We will stop future subscription billing and recurring payment collections in accordance with your cancellation date. Your existing Direct Debit mandate may remain active unless separately cancelled, and no further subscription payments will be collected after your cancellation takes effect. By contrast, cancelling a Direct Debit instruction directly at your bank stops bank collections immediately under UK banking rules, but does not automatically notify SeniorEase — so please also cancel with us directly so your billing record stays up to date.</p>
+              <p style="color: #475569; margin-bottom: 0;">Cancelling your SeniorEase subscription (via your My Account dashboard, emailing support@senioreease.com, or calling +44 (0) 330 401 0019) ends your membership at the end of your current paid billing period. When your subscription cancellation takes effect, SeniorEase will stop all future recurring subscription collections. Any associated Direct Debit mandate will be cancelled where applicable. You may also contact your bank directly if you wish to cancel your Direct Debit instruction separately, though doing so does not automatically notify SeniorEase — so please also cancel with us directly so your billing record stays up to date.</p>
             </div>
             <div style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0;">
               <h3 style="color: #0d9488; margin-top: 0; font-weight: bold;">Will I receive advance notice before collections?</h3>
@@ -598,7 +598,7 @@ const routes = [
           <h2>2. Cancelling a Subscription</h2>
           <ul>
             <li>You may cancel your subscription at any time by logging into your My Account dashboard, emailing support@senioreease.com, or calling +44 (0) 330 401 0019.</li>
-            <li>Cancellations are confirmed promptly and take effect at the end of your current paid billing period. You will continue to have full access to your Services until that date. When you cancel your SeniorEase subscription, we will stop future subscription billing and recurring payment collections in accordance with your cancellation date. Your existing Direct Debit mandate may remain active unless separately cancelled. No further subscription payments will be collected after your cancellation takes effect.</li>
+            <li>Cancellations are confirmed promptly and take effect at the end of your current paid billing period, so you will continue to have full access to your Services until that date. When your subscription cancellation takes effect, SeniorEase will stop all future recurring subscription collections. Any associated Direct Debit mandate will be cancelled where applicable. You may also contact your bank directly if you wish to cancel your Direct Debit instruction separately.</li>
             <li><strong>Cancelling at your bank vs cancelling with SeniorEase:</strong> Cancelling a Direct Debit instruction directly with your bank stops future bank collections immediately under UK banking rules, but does not automatically notify SeniorEase — please cancel through SeniorEase directly as well so your membership ends cleanly.</li>
             <li>SeniorEase operates on flexible month-to-month plans with no minimum-term lock-in contracts and no cancellation fees.</li>
           </ul>

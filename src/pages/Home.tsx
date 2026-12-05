@@ -187,7 +187,7 @@ Through our portal, you can request educate on common everyday tasks such as:</p
               { icon: ShieldCheck, title: 'Scam Awareness Guidance', desc: 'General support to educate on identifying suspicious messages, fake calls, phishing attempts, and online scams.' },
               { icon: FileText, title: 'Online Form and Account assistance ', desc: 'Simple guidance with forms, website navigation, online accounts, and digital admin tasks.' },
               { icon: Star, title: 'Everyday Digital Confidence Support', desc: 'Patient, ongoing encouragement to educate you to build confidence and overcome the fear of making mistakes with technology.' },
-              { icon: HeartHandshake, title: 'Family Support Add-On', desc: 'Ideal for adult children who want extra support and reassurance, with progress updates shared only with the customer’s permission.' }
+              { icon: HeartHandshake, title: 'Family Support Add-On', desc: "Ideal for adult children who want extra support and reassurance, with progress updates shared only with the customer's explicit permission." }
             ].map((service, i) => (
               <div key={i} className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
                 <div className="bg-teal-50 w-14 h-14 rounded-2xl flex items-center justify-center text-teal-600 mb-6">
@@ -278,7 +278,7 @@ Through our portal, you can request educate on common everyday tasks such as:</p
                   { title: 'Clear Monthly Plans', desc: 'Simple, transparent pricing with no hidden surprises, setup fees, or unexpected charges.' },
                   { title: 'UK-Focused Support Model', desc: 'Our UK-based team is available Monday to Friday, 9:00 AM – 5:30 PM (UK Time, GMT/BST), understanding local services, apps, and common concerns.' },
                   { title: 'Learning via Phone, WhatsApp & Email', desc: 'We offer support through the channels you already use and feel most comfortable with.' },
-                  { title: 'Family-Friendly Communication', desc: 'With the customer’s permission, we keep adult children updated when needed, providing peace of mind for the whole family.' },
+                  { title: 'Family Notifications', desc: "With the customer's explicit permission, we keep nominated family members updated on training progress and learning activities, providing additional reassurance while respecting individual privacy." },
                   { title: 'Easy Cancellation', desc: 'No long-term contracts. You can easily cancel your membership at any time before your next billing date.' },
                   { title: 'Privacy-First Approach', desc: 'We maintain clear support boundaries, never asking for sensitive financial details or passwords, ensuring your data stays safe.' }
                 ].map((reason, i) => (
