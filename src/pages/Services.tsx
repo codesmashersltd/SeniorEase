@@ -360,6 +360,27 @@ export default function Services() {
               </motion.div>
             ))}
           </motion.div>
+
+          {/* Banking Security Statement */}
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+            variants={fadeInUp}
+            className="mt-12 bg-teal-50 border-2 border-teal-200 rounded-3xl p-8 md:p-10 shadow-sm"
+          >
+            <div className="flex flex-col sm:flex-row items-start gap-5">
+              <div className="w-14 h-14 rounded-2xl bg-teal-600 text-white flex items-center justify-center shrink-0">
+                <ShieldCheck size={30} />
+              </div>
+              <div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-3">Your Security Comes First</h3>
+                <p className="text-lg text-gray-700 leading-relaxed">
+                  SeniorEase provides guidance and education to help customers use online banking safely. We will never ask customers to disclose their banking passwords, PINs or one-time passcodes. Customers always remain in control of their accounts and financial transactions.
+                </p>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </section>
 
