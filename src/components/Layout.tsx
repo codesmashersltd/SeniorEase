@@ -224,6 +224,9 @@ export default function Layout() {
                   <Link to="/privacy" className="text-gray-300 hover:text-white transition-colors text-sm">Privacy Policy</Link>
                 </li>
                 <li>
+                  <Link to="/cookies" className="text-gray-300 hover:text-white transition-colors text-sm">Cookie Policy</Link>
+                </li>
+                <li>
                   <Link to="/gdpr" className="text-gray-300 hover:text-white transition-colors text-sm">GDPR Compliance</Link>
                 </li>
                 <li>

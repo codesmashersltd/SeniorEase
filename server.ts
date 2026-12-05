@@ -838,6 +838,7 @@ async function startServer() {
               <p style="margin-top: 15px; display: flex; justify-content: center; flex-wrap: wrap; gap: 15px;">
                 <a href="/terms" style="color: #0d9488; text-decoration: none;">Terms & Conditions</a>
                 <a href="/privacy" style="color: #0d9488; text-decoration: none;">Privacy Policy</a>
+                <a href="/cookies" style="color: #0d9488; text-decoration: none;">Cookie Policy</a>
                 <a href="/refund" style="color: #0d9488; text-decoration: none;">Refund / Cancellation Policy</a>
                 <a href="/sla" style="color: #0d9488; text-decoration: none;">SLA Agreement</a>
                 <a href="/disclaimer" style="color: #0d9488; text-decoration: none;">Disclaimer</a>
@@ -1297,7 +1298,7 @@ async function startServer() {
                 <p>Under UK GDPR, you have the right to access the personal data we hold about you, request correction of inaccurate data, request erasure of your data ("right to be forgotten"), object to or restrict certain processing, request data portability, withdraw consent at any time, or lodge a complaint with the Information Commissioner's Office (ICO) at ico.org.uk if you believe your data has been mishandled.</p>
                 <p>To exercise any of these rights, contact privacy@senioreease.com. We aim to respond within one month, as required by law.</p>
                 <h2>9. Cookies</h2>
-                <p>Our website uses cookies to support core functionality and, where applicable, analytics. You can control or disable cookies through your browser settings. For details on the specific cookies we use, see our Cookie Policy (or the cookie banner presented on first visit).</p>
+                <p>Our website does not use advertising or third-party analytics tracking cookies. We only use strictly necessary browser storage (such as Firebase authentication tokens in IndexedDB/localStorage) to keep your My Account session working, plus strictly necessary security cookies set by Stripe when you open hosted invoice or payment pages. You can control or clear cookies and site data through your browser settings. For full details, please read our <a href="/cookies" style="color: #0d9488; text-decoration: none; font-weight: 600;">Cookie Policy</a>.</p>
                 <h2>10. Children's Privacy</h2>
                 <p>Our Services are intended for adult users. We do not knowingly collect personal data from individuals under 18. Where a family member manages an account on behalf of a senior relative, only the necessary contact and billing details of the managing adult are collected.</p>
                 <h2>11. Data Security</h2>
@@ -1575,6 +1576,42 @@ async function startServer() {
                 <p>We review our practices periodically, incorporating customer feedback, to ensure our Services remain safe, accessible, and appropriate for the people we support. Suggestions can be sent to support@senioreease.com at any time.</p>
                 <h2>7. Contact Us</h2>
                 <p><strong>Email:</strong> support@senioreease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
+              </main>
+              ${footerHTML}
+            </div>
+          `;
+        } else if (normalizedPath === "/cookies") {
+          pageTitle = "Cookie Policy | SeniorEase";
+          pageDescription = "Read the SeniorEase Cookie Policy explaining the strictly necessary browser storage and payment cookies used on senioreease.com.";
+          staticHTML = `
+            <div style="font-family: system-ui, -apple-system, sans-serif; color: #1e293b; background-color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column;">
+              ${getHeader("")}
+              <main style="max-width: 800px; margin: 40px auto; padding: 0 20px; line-height: 1.7; flex: 1;">
+                <h1 style="font-size: 2.8rem; font-weight: 800; color: #0f172a;">Cookie Policy</h1>
+                <div style="background: #f1f5f9; padding: 20px; border-radius: 12px; margin: 20px 0; border: 1px solid #e2e8f0;">
+                  <p style="margin: 0;"><strong>Effective Date:</strong> 01 June 2026</p>
+                  <p style="margin: 5px 0 0 0;"><strong>Website:</strong> https://www.senioreease.com</p>
+                  <p style="margin: 5px 0 0 0;"><strong>Company Name:</strong> SeniorEase</p>
+                  <p style="margin: 5px 0 0 0;"><strong>Email:</strong> privacy@senioreease.com</p>
+                  <p style="margin: 5px 0 0 0;"><strong>Telephone:</strong> +44 (0) 330 401 0019</p>
+                </div>
+                <h2>1. What Are Cookies and Browser Storage?</h2>
+                <p>Cookies are small text files placed on your computer, tablet, or smartphone when you visit a website. Modern websites also use built-in browser storage technologies (such as localStorage and IndexedDB) to remember your login session securely while you move between pages.</p>
+                <h2>2. Technologies We Actually Use (Strictly Necessary Only)</h2>
+                <p><strong>SeniorEase does not use advertising cookies, behavioural profiling, social media tracking pixels, or third-party marketing analytics tools (such as Google Analytics) on senioreease.com.</strong> We only use strictly necessary technologies required to deliver the features you request:</p>
+                <ul>
+                  <li><strong>Firebase Authentication &amp; Firestore (IndexedDB &amp; localStorage):</strong> Keeps customers securely signed into the My Account portal and loads subscription and support details.</li>
+                  <li><strong>SeniorEase Admin Portal Session (localStorage):</strong> Used exclusively for authorised SeniorEase staff logging into the internal administration dashboard.</li>
+                  <li><strong>Stripe Hosted Invoices &amp; Payment Pages (Stripe domain cookies):</strong> When you open an emailed invoice or pay via Stripe (card or Stripe Bacs Direct Debit), Stripe sets strictly necessary cookies for payment session integrity, security, and fraud prevention.</li>
+                </ul>
+                <h2>3. Third-Party Payment Processing (Stripe)</h2>
+                <p>All subscription billing, invoice links, card payments, and Stripe Bacs Direct Debit mandates are processed securely by Stripe. For details about Stripe's payment security cookies, see <a href="https://stripe.com/privacy" style="color: #0d9488; text-decoration: none; font-weight: 600;">stripe.com/privacy</a>.</p>
+                <h2>4. Why No Marketing Cookie Banner Is Shown</h2>
+                <p>Under UK PECR and UK GDPR, consent banners apply to non-essential analytics or advertising cookies. Because senioreease.com only uses strictly necessary technical storage for authentication and requested payments, we do not place optional tracking cookies on your device.</p>
+                <h2>5. Managing or Clearing Cookies &amp; Site Data</h2>
+                <p>You can view, block, or delete cookies and site storage at any time in your browser settings. Please note that clearing site storage for senioreease.com will sign you out of My Account, and blocking Stripe security cookies may prevent hosted Stripe invoice and Direct Debit pages from completing safely.</p>
+                <h2>6. More Information &amp; Contact Us</h2>
+                <p>For full details on how we handle personal data, see our <a href="/privacy" style="color: #0d9488; text-decoration: none; font-weight: 600;">Privacy Policy</a>.<br /><strong>Email:</strong> privacy@senioreease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
               </main>
               ${footerHTML}
             </div>

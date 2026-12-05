@@ -14,6 +14,7 @@ import FAQ from './pages/FAQ';
 import Contact from './pages/Contact';
 import Terms from './pages/Terms';
 import Privacy from './pages/Privacy';
+import CookiePolicy from './pages/CookiePolicy';
 import Refund from './pages/Refund';
 import SLA from './pages/SLA';
 import Disclaimer from './pages/Disclaimer';
@@ -42,6 +43,7 @@ export default function App() {
           <Route path="contact" element={<Contact />} />
           <Route path="terms" element={<Terms />} />
           <Route path="privacy" element={<Privacy />} />
+          <Route path="cookies" element={<CookiePolicy />} />
           <Route path="refund" element={<Refund />} />
           <Route path="sla" element={<SLA />} />
           <Route path="disclaimer" element={<Disclaimer />} />

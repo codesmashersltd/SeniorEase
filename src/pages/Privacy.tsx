@@ -160,7 +160,11 @@ export default function Privacy() {
           <section>
             <h2 className="text-2xl font-bold text-gray-900 mb-4">10. Cookies</h2>
             <p>
-              Our website uses cookies to support core functionality and, where applicable, analytics. You can control or disable cookies through your browser settings. For details on the specific cookies we use, see our Cookie Policy (or the cookie banner presented on first visit).
+              Our website does not use advertising or third-party analytics tracking cookies. We only use strictly necessary browser storage (such as Firebase authentication tokens in IndexedDB/localStorage) to keep your My Account session working, plus strictly necessary security cookies set by Stripe when you open hosted invoice or payment pages. You can control or clear cookies and site data through your browser settings. For full details, please read our{' '}
+              <Link to="/cookies" className="text-teal-600 hover:underline font-medium">
+                Cookie Policy
+              </Link>
+              .
             </p>
           </section>
 
