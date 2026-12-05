@@ -749,7 +749,7 @@ export default function AdminDashboard() {
 ============================================================
 Case Reference: Stripe Inquiry / Chargeback Defense
 Generated Date: ${new Date().toUTCString()}
-Provider: Senior Ease (Company Reg: Kemp House, 160 City Road, London)
+Provider: Senior Ease (Company Reg: 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX)
 
 ------------------------------------------------------------
 1. CUSTOMER IDENTITY & ACCOUNT METADATA
@@ -2218,7 +2218,7 @@ This evidence bundle certifies that the digital subscription services were reque
                           <HeartHandshake className="h-6 w-6 text-teal-600" />
                           <span className="font-display font-black text-xl text-slate-900 tracking-tight">Senior Ease</span>
                         </div>
-                        <p className="text-xs text-slate-500 font-medium">160 City Road, Kemp House, London EC1V 2NX • support@seniorease.com</p>
+                        <p className="text-xs text-slate-500 font-medium">14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX • support@seniorease.com</p>
                         <h2 className="text-xl font-bold text-slate-900 mt-3 flex items-center gap-2">
                           <FileCheck size={20} className="text-teal-600" />
                           Customer Registration, Consent & Transaction Evidence Package

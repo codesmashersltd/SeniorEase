@@ -441,8 +441,8 @@ export default function AuditorVerification() {
                     <span className="text-xs font-bold uppercase tracking-wider text-gray-400 block mb-1">Registered Office Address</span>
                     <p className="text-gray-700 leading-relaxed">
                       SeniorEase UK Support<br />
-                      160 City Road, Kemp House<br />
-                      London, EC1V 2NX, United Kingdom
+                      14/2E Docklands Business Centre, 10-16 Tiller Road<br />
+                      London, E14 8PX, United Kingdom
                     </p>
                   </div>
                   <div>

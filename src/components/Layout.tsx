@@ -40,9 +40,9 @@ export default function Layout() {
     "knowsAbout": ["Digital Technology Support for Seniors", "Smartphone Learning", "Scam Awareness", "Tablet Training", "Online Banking Help"],
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "160 City Road, Kemp House",
+      "streetAddress": "14/2E Docklands Business Centre, 10-16 Tiller Road",
       "addressLocality": "London",
-      "postalCode": "EC1V 2NX",
+      "postalCode": "E14 8PX",
       "addressCountry": "GB"
     },
     "sameAs": [
@@ -238,9 +238,9 @@ export default function Layout() {
                 <p className="flex flex-col gap-0.5">
                   <span className="text-gray-400 text-xs font-semibold uppercase tracking-wider">Address</span>
                   <span className="leading-relaxed text-gray-300">
-                    160 City Road<br />
-                    Kemp House<br />
-                    London, EC1V 2NX
+                    14/2E Docklands Business Centre<br />
+                    10-16 Tiller Road<br />
+                    London, E14 8PX
                   </span>
                 </p>
                 <p className="flex flex-col gap-0.5">

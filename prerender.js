@@ -399,7 +399,7 @@ const routes = [
             <h2 style="font-size: 1.5rem; color: #1e293b; margin-top: 0; margin-bottom: 20px; font-weight: bold;">Contact Information</h2>
             <p style="font-size: 1.1rem; color: #334155; margin-bottom: 15px;"><strong>Telephone Support:</strong> <a href="tel:+443304010019" style="color: #0d9488; text-decoration: none; font-weight: 600;">+44 (0) 330 401 0019</a></p>
             <p style="font-size: 1.1rem; color: #334155; margin-bottom: 15px;"><strong>Email Support:</strong> <a href="mailto:support@senioreease.com" style="color: #0d9488; text-decoration: none; font-weight: 600;">support@senioreease.com</a></p>
-            <p style="font-size: 1.1rem; color: #334155; margin-bottom: 15px;"><strong>Business Address:</strong> SeniorEase, 167-169 Great Portland Street, 5th Floor, London, W1W 5PF</p>
+            <p style="font-size: 1.1rem; color: #334155; margin-bottom: 15px;"><strong>Business Address:</strong> SeniorEase, 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
             <p style="font-size: 1.1rem; color: #334155; margin-bottom: 0;"><strong>Office Hours:</strong> Monday - Friday, 9:00 AM - 5:00 PM GMT</p>
           </div>
         </main>
@@ -420,7 +420,7 @@ const routes = [
             <p style="margin: 0;"><strong>Effective Date:</strong> 01 June 2026</p>
             <p style="margin: 5px 0 0 0;"><strong>Company Name:</strong> Silverbridge Technologies Ltd. (Trading as SeniorEase)</p>
             <p style="margin: 5px 0 0 0;"><strong>Company Registration Number:</strong> [Pending — to be added upon incorporation]</p>
-            <p style="margin: 5px 0 0 0;"><strong>Registered/Trading Address:</strong> 167-169 Great Portland Street, 5th Floor, London, W1W 5PF</p>
+            <p style="margin: 5px 0 0 0;"><strong>Registered/Trading Address:</strong> 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
             <p style="margin: 5px 0 0 0;"><strong>Contact:</strong> support@senioreease.com | +44 (0) 330 401 0019</p>
           </div>
           <p>These Terms & Conditions ("Terms") govern your access to and use of the SeniorEase website (senioreease.com) and the digital technology learning and support services we provide ("Services"). By registering for an account, booking a session, or purchasing a subscription, you agree to be bound by these Terms. If you do not agree, please do not use our Services.</p>
@@ -474,7 +474,7 @@ const routes = [
           <h2>12. Intellectual Property</h2>
           <p>All website content, logos, branding, software, graphics, text, and training materials are owned by or licensed to SeniorEase and are protected by applicable intellectual property laws. You may not copy, reproduce, distribute, or modify any content without our prior written permission.</p>
           <h2>13. Contact Us</h2>
-          <p>Questions about these Terms can be sent to:<br /><strong>Email:</strong> support@senioreease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 167-169 Great Portland Street, 5th Floor, London, W1W 5PF</p>
+          <p>Questions about these Terms can be sent to:<br /><strong>Email:</strong> support@senioreease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
         </main>
         ${footerHTML}
       </div>
@@ -558,7 +558,7 @@ const routes = [
           <h2>12. Changes to This Policy</h2>
           <p>We may update this Privacy Policy from time to time. Material changes will be notified by email or via a notice on our website at least 14 days before they take effect. The "Effective Date" at the top of this page will always reflect the latest version.</p>
           <h2>13. Contact Us</h2>
-          <p>If you have any questions about this Privacy Policy or how we handle your data:<br /><strong>Email:</strong> privacy@senioreease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 167-169 Great Portland Street, 5th Floor, London, W1W 5PF</p>
+          <p>If you have any questions about this Privacy Policy or how we handle your data:<br /><strong>Email:</strong> privacy@senioreease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
           <p>You may also contact the ICO directly at ico.org.uk if you are not satisfied with our response.</p>
         </main>
         ${footerHTML}
@@ -679,7 +679,7 @@ const routes = [
           <h2>10. Reviews and Changes to This SLA</h2>
           <p>This SLA is reviewed periodically and may be updated to reflect changes in our Services. Material changes will be communicated to active subscribers by email at least 14 days before they take effect.</p>
           <h2>11. Contact Us</h2>
-          <p><strong>Email:</strong> support@senioreease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 167-169 Great Portland Street, 5th Floor, London, W1W 5PF</p>
+          <p><strong>Email:</strong> support@senioreease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
         </main>
         ${footerHTML}
       </div>
@@ -743,7 +743,7 @@ const routes = [
           <h2>7. Changes to This Disclaimer</h2>
           <p>We may update this Disclaimer from time to time to reflect changes in our Services or applicable law. The "Effective Date" above will always reflect the most recent version.</p>
           <h2>8. Contact Us</h2>
-          <p><strong>Email:</strong> support@senioreease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 167-169 Great Portland Street, 5th Floor, London, W1W 5PF</p>
+          <p><strong>Email:</strong> support@senioreease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
         </main>
         ${footerHTML}
       </div>
@@ -839,7 +839,7 @@ const routes = [
           <h2>6. Continuous Improvement</h2>
           <p>We review our practices periodically, incorporating customer feedback, to ensure our Services remain safe, accessible, and appropriate for the people we support. Suggestions can be sent to support@senioreease.com at any time.</p>
           <h2>7. Contact Us</h2>
-          <p><strong>Email:</strong> support@senioreease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 167-169 Great Portland Street, 5th Floor, London, W1W 5PF</p>
+          <p><strong>Email:</strong> support@senioreease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
         </main>
         ${footerHTML}
       </div>

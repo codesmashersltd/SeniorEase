@@ -178,7 +178,7 @@ export default function SLA() {
               <p className="font-bold text-teal-900 mb-2">SeniorEase</p>
               <p><span className="font-semibold text-teal-800">Email:</span> <a href="mailto:support@seniorease.com" className="text-teal-700 hover:underline">support@seniorease.com</a></p>
               <p><span className="font-semibold text-teal-800">Phone:</span> <a href="tel:+443304010019" className="text-teal-700 hover:underline">+44 (0) 330 401 0019</a></p>
-              <p><span className="font-semibold text-teal-800">Address:</span> SeniorEase, 160 City Road, Kemp House, London, EC1V 2NX</p>
+              <p><span className="font-semibold text-teal-800">Address:</span> SeniorEase, 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
             </div>
           </section>
         </div>

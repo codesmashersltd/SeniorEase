@@ -202,7 +202,7 @@ export default function Privacy() {
               <p className="font-bold text-teal-900 mb-2">SeniorEase</p>
               <p><span className="font-semibold text-teal-800">Email:</span> <a href="mailto:privacy@seniorease.com" className="text-teal-700 hover:underline">privacy@seniorease.com</a></p>
               <p><span className="font-semibold text-teal-800">Phone:</span> <a href="tel:+443304010019" className="text-teal-700 hover:underline">+44 (0) 330 401 0019</a></p>
-              <p><span className="font-semibold text-teal-800">Address:</span> SeniorEase, 160 City Road, Kemp House, London, EC1V 2NX</p>
+              <p><span className="font-semibold text-teal-800">Address:</span> SeniorEase, 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
             </div>
             <p className="mt-4 text-sm text-gray-500">
               You may also contact the ICO directly at <a href="https://ico.org.uk" target="_blank" rel="noopener noreferrer" className="text-teal-600 hover:underline">ico.org.uk</a> if you are not satisfied with our response.

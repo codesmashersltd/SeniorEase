@@ -121,10 +121,10 @@ function generateInvoicePDFBuffer({
       // Company Details (Left)
       doc.fillColor("#000000").fontSize(9.5).font(fontBold).text("senioreease (@senioreease)", 50, y);
       doc.font(fontRegular).fontSize(9).fillColor("#334155");
-      doc.text("160 city road", 50, y + 14);
-      doc.text("Kemp House", 50, y + 26);
+      doc.text("14/2E Docklands Business Centre", 50, y + 14);
+      doc.text("10-16 Tiller Road", 50, y + 26);
       doc.text("London, United Kingdom,", 50, y + 38);
-      doc.text("EC1V 2NX", 50, y + 50);
+      doc.text("E14 8PX", 50, y + 50);
       doc.text("United Kingdom", 50, y + 62);
       doc.text("+44 7367 524129", 50, y + 74);
       doc.text("support@senioreease.com", 50, y + 86);
@@ -324,7 +324,7 @@ Email: ${smtpUser || 'support@senioreease.com'}
 Phone: +44 (0) 330 401 0019
 
 Senior Ease Digital Ltd
-Kemp House, 160 City Road, London EC1V 2NX
+14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX
 `.trim();
 
   const htmlContent = `
@@ -388,7 +388,7 @@ Kemp House, 160 City Road, London EC1V 2NX
 
       <div style="border-top: 1px solid #e2e8f0; padding-top: 16px; text-align: center; font-size: 11px; color: #94a3b8;">
         &copy; ${new Date().getFullYear()} Senior Ease. Registered in England & Wales.<br/>
-        Kemp House, 160 City Road, London EC1V 2NX
+        14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX
       </div>
     </div>
   `;
@@ -1143,7 +1143,7 @@ async function startServer() {
                   <h2 style="font-size: 1.5rem; color: #1e293b; margin-top: 0; margin-bottom: 20px; font-weight: bold;">Contact Information</h2>
                   <p style="font-size: 1.1rem; color: #334155; margin-bottom: 15px;"><strong>Telephone Support:</strong> <a href="tel:+443304010019" style="color: #0d9488; text-decoration: none; font-weight: 600;">+44 (0) 330 401 0019</a></p>
                   <p style="font-size: 1.1rem; color: #334155; margin-bottom: 15px;"><strong>Email Support:</strong> <a href="mailto:support@seniorease.com" style="color: #0d9488; text-decoration: none; font-weight: 600;">support@seniorease.com</a></p>
-                  <p style="font-size: 1.1rem; color: #334155; margin-bottom: 15px;"><strong>Business Address:</strong> SeniorEase, 160 City Road, Kemp House, London, EC1V 2NX</p>
+                  <p style="font-size: 1.1rem; color: #334155; margin-bottom: 15px;"><strong>Business Address:</strong> SeniorEase, 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
                   <p style="font-size: 1.1rem; color: #334155; margin-bottom: 0;"><strong>Office Hours:</strong> Monday - Friday, 9:00 AM - 5:00 PM GMT</p>
                 </div>
               </main>
@@ -1161,7 +1161,7 @@ async function startServer() {
                 <div style="background: #f1f5f9; padding: 20px; border-radius: 12px; margin: 20px 0; border: 1px solid #e2e8f0;">
                   <p style="margin: 0;"><strong>Effective Date:</strong> 01 June 2026</p>
                   <p style="margin: 5px 0 0 0;"><strong>Company Name:</strong> SeniorEase</p>
-                  <p style="margin: 5px 0 0 0;"><strong>Registered/Trading Address:</strong> 160 City Road, Kemp House, London, EC1V 2NX</p>
+                  <p style="margin: 5px 0 0 0;"><strong>Registered/Trading Address:</strong> 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
                   <p style="margin: 5px 0 0 0;"><strong>Contact:</strong> support@seniorease.com | +44 (0) 330 401 0019</p>
                 </div>
                 <p>These Terms & Conditions ("Terms") govern your access to and use of the SeniorEase website (seniorease.com) and the digital technology learning and support services we provide ("Services"). By registering for an account, booking a session, or purchasing a subscription, you agree to be bound by these Terms. If you do not agree, please do not use our Services.</p>
@@ -1215,7 +1215,7 @@ async function startServer() {
                 <h2>12. Intellectual Property</h2>
                 <p>All website content, logos, branding, software, graphics, text, and training materials are owned by or licensed to SeniorEase and are protected by applicable intellectual property laws. You may not copy, reproduce, distribute, or modify any content without our prior written permission.</p>
                 <h2>13. Contact Us</h2>
-                <p>Questions about these Terms can be sent to:<br /><strong>Email:</strong> support@seniorease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 160 City Road, Kemp House, London, EC1V 2NX</p>
+                <p>Questions about these Terms can be sent to:<br /><strong>Email:</strong> support@seniorease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
               </main>
               ${footerHTML}
             </div>
@@ -1297,7 +1297,7 @@ async function startServer() {
                 <h2>12. Changes to This Policy</h2>
                 <p>We may update this Privacy Policy from time to time. Material changes will be notified by email or via a notice on our website at least 14 days before they take effect. The "Effective Date" at the top of this page will always reflect the latest version.</p>
                 <h2>13. Contact Us</h2>
-                <p>If you have any questions about this Privacy Policy or how we handle your data:<br /><strong>Email:</strong> privacy@seniorease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 160 City Road, Kemp House, London, EC1V 2NX</p>
+                <p>If you have any questions about this Privacy Policy or how we handle your data:<br /><strong>Email:</strong> privacy@seniorease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
                 <p>You may also contact the ICO directly at ico.org.uk if you are not satisfied with our response.</p>
               </main>
               ${footerHTML}
@@ -1414,7 +1414,7 @@ async function startServer() {
                 <h2>10. Reviews and Changes to This SLA</h2>
                 <p>This SLA is reviewed periodically and may be updated to reflect changes in our Services. Material changes will be communicated to active subscribers by email at least 14 days before they take effect.</p>
                 <h2>11. Contact Us</h2>
-                <p><strong>Email:</strong> support@seniorease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 160 City Road, Kemp House, London, EC1V 2NX</p>
+                <p><strong>Email:</strong> support@seniorease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
               </main>
               ${footerHTML}
             </div>
@@ -1476,7 +1476,7 @@ async function startServer() {
                 <h2>7. Changes to This Disclaimer</h2>
                 <p>We may update this Disclaimer from time to time to reflect changes in our Services or applicable law. The "Effective Date" above will always reflect the most recent version.</p>
                 <h2>8. Contact Us</h2>
-                <p><strong>Email:</strong> support@seniorease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 160 City Road, Kemp House, London, EC1V 2NX</p>
+                <p><strong>Email:</strong> support@seniorease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
               </main>
               ${footerHTML}
             </div>
@@ -1568,7 +1568,7 @@ async function startServer() {
                 <h2>6. Continuous Improvement</h2>
                 <p>We review our practices periodically, incorporating customer feedback, to ensure our Services remain safe, accessible, and appropriate for the people we support. Suggestions can be sent to support@seniorease.com at any time.</p>
                 <h2>7. Contact Us</h2>
-                <p><strong>Email:</strong> support@seniorease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 160 City Road, Kemp House, London, EC1V 2NX</p>
+                <p><strong>Email:</strong> support@seniorease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
               </main>
               ${footerHTML}
             </div>
