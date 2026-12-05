@@ -109,7 +109,6 @@ export default function JoinModal({ isOpen, onClose, plan }: JoinModalProps) {
       console.log('Attempting to add ticket:', ticketPayload);
 
       const defaultTempPassword = 'Welcome2026!';
-      const isBacs = paymentMethod === 'bacs';
 
       // 1. First, call our background Stripe & Email integration endpoint to guarantee Invoice & Email dispatch!
       let checkoutUrlResult = '';
@@ -128,7 +127,7 @@ export default function JoinModal({ isOpen, onClose, plan }: JoinModalProps) {
             city: userCity,
             postcode: userPostcode,
             paymentMethod: paymentMethod,
-            hasFreeTrial: isBacs,
+            hasFreeTrial: false,
             tempPassword: defaultTempPassword
           })
         });
@@ -161,8 +160,8 @@ export default function JoinModal({ isOpen, onClose, plan }: JoinModalProps) {
           plan: activePlan.name,
           price: activePlan.price,
           paymentMethod: paymentMethod,
-          hasFreeTrial: isBacs,
-          trialDays: isBacs ? 7 : 0,
+          hasFreeTrial: false,
+          trialDays: 0,
           password: defaultTempPassword,
           mustChangePassword: true,
           status: 'Active',
@@ -185,11 +184,11 @@ export default function JoinModal({ isOpen, onClose, plan }: JoinModalProps) {
           plan: activePlan.name,
           price: activePlan.price,
           paymentMethod: paymentMethod,
-          hasFreeTrial: isBacs,
-          trialDays: isBacs ? 7 : 0,
+          hasFreeTrial: false,
+          trialDays: 0,
           message: finalMessage,
           tempPassword: defaultTempPassword,
-          status: isBacs ? '7-Day Free Trial (BACS)' : 'Pending Payment',
+          status: 'Pending Payment',
           createdAt: serverTimestamp()
         });
       } catch (err: any) {
@@ -202,7 +201,7 @@ export default function JoinModal({ isOpen, onClose, plan }: JoinModalProps) {
           customerName: userName,
           customerId: newId,
           email: userEmail,
-          source: `New Account Created (${activePlan.name} - ${paymentMethod === 'bacs' ? 'BACS 7-Day Trial' : 'Card'})`,
+          source: `New Account Created (${activePlan.name} - ${paymentMethod === 'bacs' ? 'BACS Direct Debit' : 'Card'})`,
           timestamp: serverTimestamp()
         });
       } catch (err: any) {
@@ -372,10 +371,10 @@ export default function JoinModal({ isOpen, onClose, plan }: JoinModalProps) {
                 </div>
               </div>
 
-              {/* Payment Method & 7-Day Free Trial Selection */}
+              {/* Preferred Payment Method */}
               <div className="pt-1">
                 <label className="block text-sm font-semibold text-gray-900 mb-2">
-                  Payment Method & Trial Offer
+                  Preferred Payment Method
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <button
@@ -395,16 +394,8 @@ export default function JoinModal({ isOpen, onClose, plan }: JoinModalProps) {
                         ⭐ Recommended
                       </span>
                     </div>
-                    <div className="flex items-center gap-1.5 mb-1.5">
-                      <span className="bg-emerald-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full uppercase tracking-tight">
-                        7 Days Free
-                      </span>
-                      <span className="text-[10px] font-bold text-emerald-800 bg-emerald-100/90 px-2 py-0.5 rounded-full">
-                        Best for Monthly Membership
-                      </span>
-                    </div>
                     <p className="text-xs text-emerald-900 font-medium leading-tight m-0">
-                      Mandate collected upfront (£0 today). 7-day free trial starts immediately before pack begins.
+                      Authorise via your emailed Stripe invoice. Mandate setup does not debit today; Stripe Bacs takes ~7 business days (new mandate) or ~4 business days (existing mandate) to confirm.
                     </p>
                   </button>
 
@@ -426,7 +417,7 @@ export default function JoinModal({ isOpen, onClose, plan }: JoinModalProps) {
                       </span>
                     </div>
                     <p className="text-xs text-gray-600 font-medium leading-tight m-0">
-                      Standard card payment. Monthly subscription starts immediately via Stripe invoice.
+                      Pay directly via your emailed Stripe invoice link with immediate confirmation and monthly renewal.
                     </p>
                   </button>
                 </div>
@@ -438,30 +429,36 @@ export default function JoinModal({ isOpen, onClose, plan }: JoinModalProps) {
                   <div className={`p-4 rounded-xl border text-sm ${paymentMethod === 'bacs' ? 'bg-emerald-50/80 border-emerald-200' : 'bg-teal-50/60 border-teal-100'}`}>
                     <div className="flex items-center justify-between mb-2">
                       <span className="font-bold text-gray-900">Billing Summary</span>
-                      {paymentMethod === 'bacs' && (
-                        <span className="bg-emerald-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">
-                          £0 Charged Today
-                        </span>
-                      )}
+                      <span className="bg-teal-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                        {activePlan.price}/month
+                      </span>
                     </div>
                     <div className="space-y-1.5 font-medium text-gray-700 text-xs">
                       <div className="flex justify-between">
-                        <span>Plan & Rate:</span>
+                        <span>Plan &amp; Monthly Rate:</span>
                         <span className="font-bold text-gray-900">{activePlan.name} ({activePlan.price}/mo)</span>
                       </div>
                       <div className="flex justify-between">
                         <span>Payment Method:</span>
-                        <span className="font-bold text-gray-900">{paymentMethod === 'bacs' ? 'BACS Direct Debit' : 'Credit/Debit Card'}</span>
+                        <span className="font-bold text-gray-900">{paymentMethod === 'bacs' ? 'Stripe Bacs Direct Debit' : 'Credit/Debit Card'}</span>
                       </div>
-                      <div className="flex justify-between">
-                        <span>Trial Status:</span>
-                        <span className={`font-bold ${paymentMethod === 'bacs' ? 'text-emerald-700' : 'text-gray-600'}`}>
-                          {paymentMethod === 'bacs' ? '7 Days Free Trial Active' : 'Standard Activation'}
+                      <div className="flex justify-between gap-2">
+                        <span>First Payment Event:</span>
+                        <span className="font-bold text-gray-900 text-right">
+                          When you pay emailed Stripe invoice (7-day due date)
+                        </span>
+                      </div>
+                      <div className="flex justify-between gap-2">
+                        <span>Confirmation Timing:</span>
+                        <span className="font-semibold text-teal-800 text-right">
+                          {paymentMethod === 'bacs'
+                            ? '~7 business days (new mandate) / ~4 (existing)'
+                            : 'Immediate upon card payment'}
                         </span>
                       </div>
                       <div className="flex justify-between">
                         <span>Cancel anytime:</span>
-                        <span className="text-teal-700 font-semibold">Yes (0 Days Lock-in)</span>
+                        <span className="text-teal-700 font-semibold">Yes (Effective at end of paid period)</span>
                       </div>
                     </div>
                   </div>
@@ -471,33 +468,27 @@ export default function JoinModal({ isOpen, onClose, plan }: JoinModalProps) {
                     {paymentMethod === 'bacs' ? (
                       <div className="space-y-2">
                         <p>
-                          <span className="font-bold text-emerald-800">🎁 7-Day Free Trial & BACS Mandate Terms: </span>
-                          You are setting up a UK BACS Direct Debit Mandate upfront today (<span className="font-bold text-gray-900">£0 charged today</span>). Your 7-day free trial starts immediately. The BACS mandate will be processed to clear payment before the trial ends, after which your regular <span className="font-bold text-gray-900">{activePlan.price}/month</span> plan begins. Cancel anytime during the 7 days with £0 charged.
+                          <span className="font-bold text-emerald-800">🏦 Stripe Invoice &amp; BACS Mandate Timing: </span>
+                          Submitting this form emails your official Stripe invoice for <span className="font-bold text-gray-900">{activePlan.price}/month</span> (due within 7 days). <strong>Setting up a BACS Direct Debit mandate does not debit your bank immediately</strong> when entering details. Once you submit the mandate via the invoice link, Stripe Bacs takes approximately <strong>7 business days</strong> to confirm for a new mandate (or approximately <strong>4 business days</strong> with an existing mandate), with advance email notice sent before funds leave your account. Membership activates upon payment confirmation.
                         </p>
                         <div className="bg-emerald-50/90 p-3 rounded-lg border border-emerald-200 text-xs text-emerald-950 space-y-1.5 mt-1">
-                          <p className="font-bold flex items-center gap-1 text-emerald-900">
-                            <span>⭐ Why We Recommend BACS Direct Debit:</span>
-                          </p>
-                          <p className="text-emerald-800 leading-snug">
-                            "BACS Direct Debit helps us reduce payment processing costs, allowing us to keep our subscription prices affordable while providing reliable support to seniors."
-                          </p>
-                          <p className="font-medium text-emerald-900 pt-1.5 border-t border-emerald-200/80 leading-snug">
-                            🛡️ <strong>Highlighted Security:</strong> Your payments are protected by the UK Direct Debit Guarantee. If a payment is made in error, you're entitled to an immediate refund from your bank.
+                          <p className="font-medium text-emerald-900 leading-snug">
+                            🛡️ <strong>UK Direct Debit Guarantee:</strong> Protected by all UK banks and building societies. If an error is made in any Direct Debit collection, you are entitled to a full and immediate refund from your bank.
                           </p>
                         </div>
                       </div>
                     ) : (
                       <p>
                         <span className="font-bold text-gray-900">Billing Terms: </span>
-                        Your payment of <span className="font-bold text-gray-950">{activePlan.price}</span> is billed via your official Stripe invoice sent directly to your email address. Future payments will automatically renew every month unless cancelled.
+                        Submitting this form emails your official Stripe invoice for <span className="font-bold text-gray-950">{activePlan.price}/month</span> (due within 7 days). Card payments confirm immediately upon completion, and future monthly payments renew automatically unless cancelled.
                       </p>
                     )}
                     <p>
                       <span className="font-bold text-gray-900">Cancellation Policy: </span>
-                      You can cancel your subscription at any time from your account dashboard or by emailing <a href="mailto:support@seniorease.com" className="text-teal-600 hover:underline">support@seniorease.com</a>.
+                      Cancel your subscription anytime via your My Account dashboard, by emailing <a href="mailto:support@senioreease.com" className="text-teal-600 hover:underline">support@senioreease.com</a>, or calling +44 (0) 330 401 0019 (effective at the end of your current paid billing period). Note that cancelling a Direct Debit directly at your bank stops bank collections immediately, while cancelling your SeniorEase subscription closes future billing properly.
                     </p>
                     <p className="text-[10px] text-gray-500 border-t border-gray-200 pt-2">
-                      <span className="font-bold text-gray-700 block mb-0.5">Disclaimer & Identity Notice:</span>
+                      <span className="font-bold text-gray-700 block mb-0.5">Disclaimer &amp; Identity Notice:</span>
                       SeniorEase provides software learning and subscriptions for senior citizens in the UK. We do not provide medical, emergency, legal, financial, or regulated care services.
                     </p>
                   </div>
@@ -515,9 +506,9 @@ export default function JoinModal({ isOpen, onClose, plan }: JoinModalProps) {
                     />
                     <label htmlFor="consentCheckbox" className="text-xs font-semibold text-gray-700 select-none cursor-pointer leading-tight">
                       {paymentMethod === 'bacs' ? (
-                        `I authorize the BACS Direct Debit mandate setup today with a 7-day free trial (£0 charged today, then ${activePlan.price}/month after 7 days).`
+                        `I confirm the ${activePlan.name} plan (${activePlan.price}/month) and understand an official Stripe invoice will be emailed (mandate setup does not debit immediately; Stripe Bacs takes ~7 business days to confirm for a new mandate or ~4 business days with an existing mandate).`
                       ) : (
-                        `I understand this is a recurring monthly subscription (${activePlan.name} - ${activePlan.price}/month) and authorize automatic billing.`
+                        `I understand this is a recurring monthly subscription (${activePlan.name} — ${activePlan.price}/month) billed via the emailed Stripe invoice and authorize automatic monthly renewal until cancelled.`
                       )}
                     </label>
                   </div>
@@ -525,7 +516,7 @@ export default function JoinModal({ isOpen, onClose, plan }: JoinModalProps) {
                   {/* Direct links to legal pages */}
                   <p className="text-xs text-gray-500 font-medium pl-6">
                     By subscribing, you agree to our{' '}
-                    <a href="/terms" target="_blank" rel="noopener noreferrer" className="text-teal-600 hover:underline font-semibold">Terms & Conditions</a>,{' '}
+                    <a href="/terms" target="_blank" rel="noopener noreferrer" className="text-teal-600 hover:underline font-semibold">Terms &amp; Conditions</a>,{' '}
                     <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-teal-600 hover:underline font-semibold">Privacy Policy</a>, and{' '}
                     <a href="/refund" target="_blank" rel="noopener noreferrer" className="text-teal-600 hover:underline font-semibold">Refund Policy</a>.
                   </p>
@@ -539,12 +530,10 @@ export default function JoinModal({ isOpen, onClose, plan }: JoinModalProps) {
                   {isSubmitting ? (
                     <>
                       <Loader2 className="animate-spin" size={20} />
-                      Activating Profile & Sending Email...
+                      Activating Profile &amp; Sending Email...
                     </>
                   ) : (
-                    paymentMethod === 'bacs'
-                      ? `🎁 Start 7-Day Free Trial (${activePlan.name} - £0 Today)`
-                      : `Register for ${activePlan.name} (${activePlan.price}/mo)`
+                    `Register & Send Stripe Invoice (${activePlan.name} — ${activePlan.price}/mo)`
                   )}
                 </button>
 

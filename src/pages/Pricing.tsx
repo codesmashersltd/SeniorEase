@@ -24,8 +24,8 @@ export default function Pricing() {
     "provider": {
       "@type": "Organization",
       "name": "SeniorEase",
-      "url": "https://www.seniorease.com",
-      "email": "support@seniorease.com",
+      "url": "https://www.senioreease.com",
+      "email": "support@senioreease.com",
       "telephone": "+443304010019"
     },
     "itemListElement": [
@@ -48,7 +48,7 @@ export default function Pricing() {
               "unitCode": "MON"
             }
           },
-          "url": "https://www.seniorease.com/pricing"
+          "url": "https://www.senioreease.com/pricing"
         }
       },
       {
@@ -70,7 +70,7 @@ export default function Pricing() {
               "unitCode": "MON"
             }
           },
-          "url": "https://www.seniorease.com/pricing"
+          "url": "https://www.senioreease.com/pricing"
         }
       },
       {
@@ -92,7 +92,7 @@ export default function Pricing() {
               "unitCode": "MON"
             }
           },
-          "url": "https://www.seniorease.com/pricing"
+          "url": "https://www.senioreease.com/pricing"
         }
       }
     ]
@@ -213,21 +213,21 @@ export default function Pricing() {
       <section className="py-24 bg-gray-50">
         <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
           
-          {/* 7-Day Free Trial BACS Banner */}
-          <div className="mb-12 max-w-4xl mx-auto bg-gradient-to-r from-emerald-600 via-teal-700 to-emerald-800 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-emerald-400/30 flex flex-col sm:flex-row items-center justify-between gap-6">
+          {/* Transparent Stripe Invoice & BACS Direct Debit Timing Banner */}
+          <div className="mb-12 max-w-4xl mx-auto bg-gradient-to-r from-teal-800 via-teal-700 to-emerald-800 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-emerald-400/30 flex flex-col sm:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-4 text-center sm:text-left">
               <div className="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-3xl shrink-0">
-                🎁
+                🏦
               </div>
               <div>
                 <div className="inline-block bg-emerald-400 text-slate-950 text-xs font-black uppercase tracking-wider px-3 py-0.5 rounded-full mb-1 shadow-xs">
-                  Offer on All Plans
+                  Clear Billing &amp; BACS Timing
                 </div>
                 <h3 className="text-xl sm:text-2xl font-bold text-white">
-                  Get 7 Days Free Trial with BACS Direct Debit!
+                  Monthly Subscriptions via Stripe Card or UK BACS Direct Debit
                 </h3>
                 <p className="text-sm text-emerald-100 font-medium mt-1 leading-relaxed">
-                  Pay via UK BACS Direct Debit and your 7-day free trial starts immediately. We collect your Direct Debit mandate upfront (£0 charged today) to allow payment clearance before your trial ends and your monthly pack begins.
+                  After registration, we email your official Stripe invoice (with a 7-day payment due date). <strong>Setting up a BACS Direct Debit mandate does not collect money immediately</strong> when you enter bank details—it authorises Stripe to collect once submitted. Under Stripe Bacs clearing rules, first payment confirmation takes <strong>approximately 7 business days for a new mandate</strong> (or <strong>approximately 4 business days with an existing mandate</strong>), and membership activates upon payment confirmation.
                 </p>
               </div>
             </div>
@@ -247,12 +247,6 @@ export default function Pricing() {
               whileHover={{ y: -8, transition: { duration: 0.3 } }}
               className="bg-white rounded-3xl shadow-sm hover:shadow-xl transition-shadow duration-300 border border-gray-200 p-8 flex flex-col relative"
             >
-              {/* Free Trial Badge */}
-              <div className="mb-3">
-                <span className="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full border border-emerald-300">
-                  🎁 7-Day Free Trial via BACS
-                </span>
-              </div>
 
               <div className="mb-8">
                 <h2 className="text-2xl font-bold text-gray-900 mb-2 uppercase tracking-wide">Essential Care</h2>
@@ -285,16 +279,16 @@ export default function Pricing() {
                 <p><span className="font-bold text-gray-900">Best for:</span> Seniors who only need light support from time to time.</p>
                 <div className="border-t border-gray-200/60 pt-2.5 mt-2 space-y-1.5 text-xs">
                   <p className="flex justify-between gap-2"><span className="text-gray-500 font-medium">Response Time:</span> <span className="font-semibold text-gray-900">Within 1-2 hours</span></p>
-                  <p className="flex justify-between gap-2"><span className="text-gray-500 font-medium">Support Hours:</span> <span className="font-semibold text-gray-900">Mon-Fri, 9am - 5:30pm GMT</span></p>
+                  <p className="flex justify-between gap-2"><span className="text-gray-500 font-medium">Support Hours:</span> <span className="font-semibold text-gray-900">Mon–Fri, 9:00 AM – 5:30 PM (UK Time)</span></p>
                   <p className="flex justify-between gap-2 flex-col sm:flex-row sm:justify-between"><span className="text-gray-500 font-medium">Delivery:</span> <span className="font-semibold text-gray-900 text-right">Same-day software setup</span></p>
                 </div>
               </div>
               
               <button 
-                onClick={() => handleGetStarted('Essential', '£9.99')}
+                onClick={() => handleGetStarted('Essential Care', '£9.99')}
                 className="w-full block text-center bg-white border-2 border-teal-600 text-teal-600 px-6 py-3 rounded-full font-bold hover:bg-teal-50 hover:scale-105 transition-all duration-300 cursor-pointer"
               >
-                Choose Essential
+                Choose Essential Care — £9.99/month
               </button>
             </motion.div>
 
@@ -313,11 +307,6 @@ export default function Pricing() {
               </motion.div>
               
               <div className="mb-8 mt-2">
-                <div className="mb-2">
-                  <span className="inline-flex items-center gap-1 bg-emerald-400 text-slate-950 text-xs font-black px-3 py-1 rounded-full shadow-sm">
-                    🎁 7-Day Free Trial via BACS
-                  </span>
-                </div>
                 <h2 className="text-2xl font-bold text-white mb-2 uppercase tracking-wide">Plus Care</h2>
                 <div className="flex items-baseline gap-1 mb-4">
                   <span className="text-4xl font-bold text-white">£17.99</span>
@@ -349,16 +338,16 @@ export default function Pricing() {
                 <p><span className="font-bold text-white">Best for:</span> Seniors who need regular monthly educate on everyday digital tasks.</p>
                 <div className="border-t border-teal-700/60 pt-2.5 mt-2 space-y-1.5 text-xs">
                   <p className="flex justify-between gap-2"><span className="text-teal-200 font-medium">Response Time:</span> <span className="font-semibold text-white">Within 1 hours (Priority)</span></p>
-                  <p className="flex justify-between gap-2"><span className="text-teal-200 font-medium">Support Hours:</span> <span className="font-semibold text-white">Mon-Sat, 9am - 6pm GMT</span></p>
+                  <p className="flex justify-between gap-2"><span className="text-teal-200 font-medium">Support Hours:</span> <span className="font-semibold text-white">Mon–Fri, 9:00 AM – 5:30 PM (UK Time)</span></p>
                   <p className="flex justify-between gap-2 flex-col sm:flex-row sm:justify-between"><span className="text-teal-200 font-medium">Delivery:</span> <span className="font-semibold text-white text-right">Setup completed under 24 hours</span></p>
                 </div>
               </div>
               
               <button 
-                onClick={() => handleGetStarted('Plus', '£17.99')}
+                onClick={() => handleGetStarted('Plus Care', '£17.99')}
                 className="w-full block text-center bg-teal-500 text-white px-6 py-3 rounded-full font-bold hover:bg-teal-400 hover:scale-105 transition-all duration-300 shadow-lg cursor-pointer"
               >
-                Choose Plus
+                Choose Plus Care — £17.99/month
               </button>
             </motion.div>
 
@@ -368,13 +357,6 @@ export default function Pricing() {
               whileHover={{ y: -8, transition: { duration: 0.3 } }}
               className="bg-white rounded-3xl shadow-sm hover:shadow-xl transition-shadow duration-300 border border-gray-200 p-8 flex flex-col relative"
             >
-              {/* Free Trial Badge */}
-              <div className="mb-3">
-                <span className="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full border border-emerald-300">
-                  🎁 7-Day Free Trial via BACS
-                </span>
-              </div>
-
               <div className="mb-8">
                 <h2 className="text-2xl font-bold text-gray-900 mb-2 uppercase tracking-wide">Family Care</h2>
                 <div className="flex items-baseline gap-1 mb-4">
@@ -407,7 +389,7 @@ export default function Pricing() {
                 <p><span className="font-bold text-gray-900">Best for:</span> Adult children who want regular support available for a parent or loved one.</p>
                 <div className="border-t border-gray-200/60 pt-2.5 mt-2 space-y-1.5 text-xs">
                   <p className="flex justify-between gap-2"><span className="text-gray-500 font-medium">Response Time:</span> <span className="font-semibold text-gray-900">Under 30 min. (Express Priority)</span></p>
-                  <p className="flex justify-between gap-2"><span className="text-gray-500 font-medium">Support Hours:</span> <span className="font-semibold text-gray-900">Mon-Sun, 8am - 8pm GMT</span></p>
+                  <p className="flex justify-between gap-2"><span className="text-gray-500 font-medium">Support Hours:</span> <span className="font-semibold text-gray-900">Mon–Fri, 9:00 AM – 5:30 PM (UK Time)</span></p>
                   <p className="flex justify-between gap-2 flex-col sm:flex-row sm:justify-between"><span className="text-gray-500 font-medium">Delivery:</span> <span className="font-semibold text-gray-900 text-right">Fast onboarding under 12 hours</span></p>
                 </div>
               </div>
@@ -416,7 +398,7 @@ export default function Pricing() {
                 onClick={() => handleGetStarted('Family Care', '£29.99')}
                 className="w-full block text-center bg-white border-2 border-teal-600 text-teal-600 px-6 py-3 rounded-full font-bold hover:bg-teal-50 hover:scale-105 transition-all duration-300 cursor-pointer"
               >
-                Choose Family Care
+                Choose Family Care — £29.99/month
               </button>
             </motion.div>
 
@@ -467,19 +449,19 @@ export default function Pricing() {
                 <ul className="space-y-3.5 text-gray-700 text-sm mb-6 flex-grow">
                   <li className="flex items-start gap-3">
                     <CheckCircle2 size={18} className="text-teal-600 mt-0.5 shrink-0" />
-                    <span><strong>Payments collected securely through Stripe Bacs Direct Debit</strong> for automated, hassle-free monthly billing.</span>
+                    <span><strong>Mandate setup vs. payment collection:</strong> Setting up a BACS Direct Debit mandate only authorises Stripe to collect future monthly fees—money is not debited immediately when entering bank details. Once initiated via your Stripe invoice link, Bacs payments take approximately <strong>7 business days</strong> to confirm for a new mandate (or approximately <strong>4 business days</strong> with an existing mandate).</span>
                   </li>
                   <li className="flex items-start gap-3">
                     <CheckCircle2 size={18} className="text-teal-600 mt-0.5 shrink-0" />
-                    <span><strong>Highlighted Security:</strong> Your payments are protected by the UK Direct Debit Guarantee. If a payment is made in error, you're entitled to an immediate refund from your bank.</span>
+                    <span><strong>Highlighted Security:</strong> Your payments are protected by the UK Direct Debit Guarantee. If a payment is made in error, you're entitled to a full and immediate refund from your bank.</span>
                   </li>
                   <li className="flex items-start gap-3">
                     <CheckCircle2 size={18} className="text-teal-600 mt-0.5 shrink-0" />
-                    <span><strong>Advance notice before collections:</strong> You will always receive notification prior to any debit being made from your account.</span>
+                    <span><strong>Advance notice before collections:</strong> You will always receive email notification (typically 3 working days prior) before any funds leave your bank account.</span>
                   </li>
                   <li className="flex items-start gap-3">
                     <CheckCircle2 size={18} className="text-teal-600 mt-0.5 shrink-0" />
-                    <span><strong>Easy cancellation process:</strong> Cancel your Direct Debit mandate at any time directly through your bank or our dashboard.</span>
+                    <span><strong>Clear cancellation process:</strong> Cancel your subscription via your My Account dashboard, by emailing support@senioreease.com, or calling +44 (0) 330 401 0019 (effective at the end of your current paid billing period). Note: cancelling a Direct Debit instruction directly at your bank stops bank collections immediately, whereas cancelling your subscription ends your SeniorEase plan cleanly.</span>
                   </li>
                 </ul>
 
@@ -579,7 +561,7 @@ export default function Pricing() {
               <ul className="space-y-3 text-gray-700 text-sm mb-6 flex-grow">
                 <li className="flex items-start gap-3">
                   <CheckCircle2 size={18} className="text-teal-600 mt-0.5 shrink-0" /> 
-                  <span>Support available Monday to Friday, 9:00 AM – 5:30 PM (UK Time) Support requests received outside business hours will normally be reviewed on the next working day</span>
+                  <span>Support available Monday to Friday, 9:00 AM – 5:30 PM (UK Time, GMT/BST). Support requests received outside business hours will normally be reviewed on the next working day</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle2 size={18} className="text-teal-600 mt-0.5 shrink-0" /> 
@@ -605,7 +587,7 @@ export default function Pricing() {
           </div>
           
           <motion.div variants={fadeInUp} className="text-center text-sm text-gray-600 bg-gray-50 p-4 rounded-xl border border-gray-200">
-            <p>All plans are billed monthly and renew automatically until cancelled. You can cancel your subscription at any time from your account dashboard or by emailing <a href="mailto:support@seniorease.com" className="text-teal-600 hover:underline font-semibold">support@seniorease.com</a>. Cancellation takes effect at the end of the current billing period. No further recurring payments will be taken. Please see our <Link to="/refund" className="text-teal-600 hover:underline font-semibold">Refund & Cancellation Policy</Link> and <Link to="/terms" className="text-teal-600 hover:underline font-semibold">Terms & Conditions</Link> for full details. If paying by BACS Direct Debit, your membership will be activated once the payment has been successfully processed and confirmed.</p>
+            <p>All plans are billed monthly and renew automatically until cancelled. First payment is initiated when you complete your official emailed Stripe invoice (issued with a 7-day due date upon registration). Card payments confirm immediately; if paying by BACS Direct Debit, Stripe Bacs clearing takes approximately 7 business days for a new mandate (or 4 business days with an existing mandate), and your membership activates once payment has been confirmed. You can cancel your subscription at any time from your My Account dashboard, by emailing <a href="mailto:support@senioreease.com" className="text-teal-600 hover:underline font-semibold">support@senioreease.com</a>, or by calling +44 (0) 330 401 0019. Cancellation takes effect at the end of the current paid billing period, with no further recurring payments afterward. Please see our <Link to="/refund" className="text-teal-600 hover:underline font-semibold">Refund &amp; Cancellation Policy</Link> and <Link to="/terms" className="text-teal-600 hover:underline font-semibold">Terms &amp; Conditions</Link> for full details.</p>
           </motion.div>
         </motion.div>
       </section>

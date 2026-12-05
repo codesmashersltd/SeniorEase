@@ -27,7 +27,7 @@ export default function FAQ() {
     },
     {
       q: "How do I cancel my membership?",
-      a: "You can cancel at any time before your next billing date through your self-service My Account dashboard, by emailing support@seniorease.com, or by calling +44 (0) 330 401 0019. Cancellations take effect at the end of your current paid billing period—you retain full access until that date, and no further payments will be taken afterward."
+      a: "You can cancel at any time before your next billing date through your self-service My Account dashboard, by emailing support@senioreease.com, or by calling +44 (0) 330 401 0019. Cancellations take effect at the end of your current paid billing period—you retain full access until that date, and no further payments will be taken afterward."
     },
     {
       q: "Can a family member purchase a plan on behalf of a loved one?",
@@ -36,6 +36,10 @@ export default function FAQ() {
     {
       q: "What if I need more education than my plan includes?",
       a: "If you need more support than your current plan allows, we may recommend upgrading to a more suitable plan."
+    },
+    {
+      q: "What are your support hours?",
+      a: "Our UK support team is available Monday to Friday, 9:00 AM – 5:30 PM (UK Time, GMT/BST). Support requests received outside these hours are reviewed on the next working day."
     },
     {
       q: "Do you offer emergency support?",
@@ -50,11 +54,11 @@ export default function FAQ() {
     },
     {
       q: "How do I request a cancellation or refund?",
-      a: "You can request a cancellation or refund at any time with zero hassle. Simply log into your SeniorEase 'My Account' dashboard and click 'Cancel Subscription', email support@seniorease.com, or call +44 (0) 330 401 0019. Your cancellation request is confirmed promptly and takes effect at the end of your current paid billing period, with no cancellation fees."
+      a: "You can request a cancellation or refund at any time with zero hassle. Simply log into your SeniorEase 'My Account' dashboard and click 'Cancel Subscription', email support@senioreease.com, or call +44 (0) 330 401 0019. Your cancellation request is confirmed promptly and takes effect at the end of your current paid billing period, with no cancellation fees."
     },
     {
       q: "How quickly are approved refunds processed?",
-      a: "Once approved by our billing team, refunds are returned to your original payment method via Stripe and are typically processed within 5 to 10 business days, though your bank or card issuer may take longer to reflect the funds."
+      a: "Once approved by our billing team, refunds are returned to your original payment method via Stripe and are typically processed within 5–10 business days, though your bank or card issuer may take longer to reflect the funds."
     },
     {
       q: "What happens to my portal access after I cancel my subscription?",
@@ -70,22 +74,22 @@ export default function FAQ() {
     },
     {
       q: "What if an accidental duplicate payment or Direct Debit error occurs?",
-      a: "If a billing error or accidental duplicate collection occurs, you are fully protected. Under the UK Direct Debit Guarantee and our internal billing pledge, any erroneous charges made by SeniorEase or Stripe will be refunded in full immediately upon notification."
+      a: "If you believe a charge is incorrect, please contact us at support@senioreease.com. Confirmed billing errors made by SeniorEase or Stripe are corrected and refunded in full within 10 business days of confirmation. For BACS Direct Debit collections, you are also protected by the UK Direct Debit Guarantee, entitling you to a full and immediate refund from your bank in the event of an error."
     }
   ];
 
   const directDebitFaqs = [
     {
-      q: "How does the 7-day free trial work with BACS Direct Debit?",
-      a: "When you select UK BACS Direct Debit for any of our subscription plans, you receive an immediate 7-day free trial (£0 charged today). We collect your BACS Direct Debit Mandate upfront today to allow UK bank clearance before the trial ends. Your 7-day free trial begins immediately. Once the trial period finishes, your chosen monthly subscription pack begins. You can cancel anytime during the 7 days with £0 charged."
+      q: "Does setting up a BACS Direct Debit mandate charge my bank immediately?",
+      a: "No. Setting up a BACS Direct Debit mandate only authorises SeniorEase (via Stripe) to collect your monthly subscription payments—no money is debited immediately when you enter your bank details. After registration, we email your official Stripe invoice (with a 7-day payment due date), and your first payment is only initiated when you complete and submit payment through that invoice link."
     },
     {
       q: "When will payment be collected?",
-      a: "When you set up a Direct Debit mandate with SeniorEase through our secure partner Stripe, your first monthly payment is typically collected within 3 to 5 working days after mandate confirmation. Subsequent monthly payments are automatically collected on or around the same date each month. You will always receive an automated email confirmation prior to any funds being debited from your bank account."
+      a: "Your first payment is initiated when you pay your official emailed Stripe invoice (issued upon registration with a 7-day due date). Card payments confirm immediately. When paying via Stripe Bacs Direct Debit, confirmation takes approximately 7 business days for a new mandate (or approximately 4 business days with an existing mandate), and your membership activates upon payment confirmation. Subsequent monthly payments renew automatically on the same billing cycle, and you always receive advance email notification (typically 3 working days prior) before any funds leave your bank account."
     },
     {
-      q: "How do I cancel my subscription and Direct Debit?",
-      a: "Cancelling your subscription is simple, transparent, and hassle-free. You can cancel at any time through your SeniorEase My Account dashboard, by emailing support@seniorease.com, or by calling +44 (0) 330 401 0019. Cancellations take effect at the end of your current paid billing period (so you keep full access until that date), and we cancel your Stripe Bacs Direct Debit mandate so no further automated payments are taken afterward. Furthermore, you retain the absolute right under UK banking rules to cancel the Direct Debit instruction directly with your bank or building society at any time."
+      q: "What is the difference between cancelling my subscription and cancelling a Direct Debit at my bank?",
+      a: "Cancelling your SeniorEase subscription and cancelling a Direct Debit instruction directly at your bank are separate actions. To end your membership cleanly, cancel via your SeniorEase My Account dashboard, email support@senioreease.com, or call +44 (0) 330 401 0019: access continues until the end of your current paid billing period, and we instruct Stripe to stop future recurring collections. Under UK banking rules, you can also cancel a Direct Debit instruction directly with your bank at any time; doing so stops bank debits immediately, though it does not automatically notify SeniorEase to close your subscription—so please also cancel with us if you wish to end your plan."
     },
     {
       q: "Will I receive advance notice before collections?",
@@ -277,7 +281,7 @@ export default function FAQ() {
                     <span>Our 100% No-Hassle Cancellation & Refund Pledge</span>
                   </h3>
                   <p className="text-teal-100 text-sm md:text-base leading-relaxed">
-                    We believe in earning our customers' trust every single month. You can cancel your subscription with a single click in your dashboard, by email, or by phone—cancellations take effect at the end of your current paid billing period with no further charges. If you cancel within the first 14 days without using our support services, you are entitled to a full 100% refund under UK consumer protection laws, processed within 5–10 business days.
+                    We believe in earning our customers' trust every single month. You can cancel your subscription anytime through your My Account dashboard, by emailing support@senioreease.com, or by calling +44 (0) 330 401 0019—cancellations take effect at the end of your current paid billing period with no further charges. Under the UK Consumer Contracts Regulations 2013, cancelling within 14 days without requesting immediate support entitles you to a full refund (or a reasonable deduction for sessions already provided if you requested immediate support), processed within 5–10 business days.
                   </p>
                 </div>
               </div>

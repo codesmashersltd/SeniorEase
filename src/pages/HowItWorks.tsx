@@ -81,7 +81,7 @@ export default function HowItWorks() {
       description: "Over time, our SaaS platform transforms seniors from feeling overwhelmed into confident, independent digital citizens, while giving remote family members total reassurance.",
       timeframe: "Ongoing monthly progress & skill empowerment",
       whatYouNeed: "Desire to learn and stay connected with loved ones",
-      highlights: "Monthly Family Reassurance Digests • 1-Click Pause/Cancel • Full Data Privacy",
+      highlights: "Monthly Family Reassurance Digests • My Account Dashboard Cancel/Pause • Full Data Privacy",
       bullets: [
         "Access an expanding library of senior-friendly, large-font digital guides.",
         "Authorized family members receive monthly progress summaries and resolution digests.",
@@ -309,7 +309,7 @@ export default function HowItWorks() {
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-3">100% No-Hassle Cancellation & Refund Pledge</h3>
               <p className="text-gray-600 leading-relaxed mb-4 text-sm md:text-base">
-                We believe services should be retained through merit, not contracts. Under UK Consumer Contracts Regulations, all subscribers enjoy a 14-day statutory cooling-off period for a 100% full refund if no tutoring services were utilized. You can pause your subscription during hospital visits or holidays for up to 3 months, or cancel anytime with 1 click.
+                We believe services should be retained through merit, not contracts. Under UK Consumer Contracts Regulations, all subscribers enjoy a 14-day statutory cooling-off period (full refund if no support has been provided, or a reasonable deduction for sessions already delivered within those 14 days). You can pause your subscription during hospital visits or holidays for up to 3 months, or cancel anytime via your My Account dashboard, email, or phone.
               </p>
               <div className="text-xs font-bold text-purple-700 flex items-center gap-1.5 bg-purple-50 p-3 rounded-xl border border-purple-200/50">
                 <CheckCircle2 size={16} /> 14-Day Statutory Money-Back Guarantee • Zero Lock-In Contracts

@@ -288,17 +288,17 @@ async function sendWelcomeEmail({
   const cleanAppUrl = baseAppUrl.replace(/\/$/, "");
   const loginUrl = `${cleanAppUrl}/account`;
   const displayPrice = planPrice.startsWith("£") ? planPrice : `£${planPrice}`;
-  const isBacsTrial = paymentMethod === 'bacs' || hasFreeTrial;
+  const isBacs = paymentMethod === 'bacs';
 
   const textContent = `
 Dear ${name},
 
-Thank you for subscribing to Senior Ease! Your account and digital support profile have been activated. Please find your official PDF Invoice attached to this email.
+Thank you for registering with Senior Ease! Your customer profile has been created and your official PDF Invoice (${displayPrice}/month) is attached to this email along with your Stripe payment link.
 
-${isBacsTrial ? `🎁 7-DAY FREE TRIAL ACTIVATED (BACS DIRECT DEBIT)
+${isBacs ? `🏦 UK BACS DIRECT DEBIT PAYMENT & ACTIVATION TIMELINE
 ----------------------------------------
-Your UK BACS Direct Debit Mandate has been recorded upfront (£0 charged today).
-Your 7-day free trial starts today. Payment clearance via your BACS mandate will process before trial end, after which your regular ${displayPrice}/month subscription pack begins. You may cancel anytime during the 7-day trial with £0 charged.
+Setting up a BACS Direct Debit mandate does NOT collect money from your bank account immediately.
+Once you complete the Stripe invoice/mandate, your first ${displayPrice} monthly payment is initiated; Stripe Bacs payments take approximately 7 business days to confirm for a new mandate (around 4 business days with an existing mandate). Your membership activates once payment confirmation completes, and you will always receive advance notice (~3 working days prior) before collections. You may cancel anytime via your My Account dashboard, email, or phone (effective at the end of your paid billing period).
 ` : ''}
 🔑 YOUR LOGIN CREDENTIALS
 ----------------------------------------
@@ -312,14 +312,14 @@ ${loginUrl}
 ----------------------------------------
 Plan Selected: ${planName}
 Monthly Rate: ${displayPrice}/month
-Payment Method: ${isBacsTrial ? 'UK BACS Direct Debit (7-Day Free Trial)' : 'Credit / Debit Card'}
-Charge Today: ${isBacsTrial ? '£0.00 (Trial Active)' : displayPrice}
+Payment Method: ${isBacs ? 'UK BACS Direct Debit (via Stripe Invoice)' : 'Credit / Debit Card (via Stripe Invoice)'}
+Invoice Amount (Due within 7 Days): ${displayPrice}
 Invoice Attachment: SeniorEase_Invoice_${customerId}.pdf
 
-${isBacsTrial ? `The Direct Debit Guarantee:
+${isBacs ? `The Direct Debit Guarantee:
 This Guarantee is offered by all banks and building societies that accept instructions to pay Direct Debits. If an error is made in the payment of your Direct Debit, you are entitled to a full and immediate refund.
 ` : ''}
-If you have any questions or require guidance, our UK support team is here to help.
+If you have any questions or require guidance, our UK support team is here to help (Monday to Friday, 9:00 AM – 5:30 PM UK Time).
 Email: ${smtpUser || 'support@senioreease.com'}
 Phone: +44 (0) 330 401 0019
 
@@ -336,16 +336,16 @@ Senior Ease Digital Ltd
 
       <div style="padding: 24px 0;">
         <p style="font-size: 16px;">Dear <strong>${name}</strong>,</p>
-        <p>Thank you for subscribing to <strong>Senior Ease</strong>! Your account and digital support profile have been activated. Please find your official PDF Invoice attached to this email.</p>
+        <p>Thank you for registering with <strong>Senior Ease</strong>! Your customer profile has been created and your official PDF Invoice (<strong>${displayPrice}/month</strong>) is attached to this email along with your Stripe payment link.</p>
 
-        ${isBacsTrial ? `
+        ${isBacs ? `
           <div style="background-color: #ecfdf5; border: 1px solid #a7f3d0; padding: 18px; border-radius: 12px; margin: 20px 0;">
             <div style="display: inline-block; background-color: #059669; color: #ffffff; font-size: 11px; font-weight: bold; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; margin-bottom: 8px;">
-              🎁 7-Day Free Trial Active
+              🏦 UK BACS Direct Debit (Stripe)
             </div>
-            <h3 style="margin: 0 0 8px 0; color: #065f46; font-size: 16px; font-weight: bold;">UK BACS Direct Debit Mandate Upfront (£0 Charged Today)</h3>
-            <p style="margin: 0; font-size: 13px; color: #047857; leading-height: 1.5;">
-              Your BACS Direct Debit mandate has been collected upfront today allowing payment clearance before your trial ends. Your 7-day free trial starts immediately. Once the trial ends, your monthly pack (${displayPrice}/mo) begins. Cancel anytime during trial with £0 charged.
+            <h3 style="margin: 0 0 8px 0; color: #065f46; font-size: 16px; font-weight: bold;">Mandate Setup & Payment Clearing Timeline</h3>
+            <p style="margin: 0; font-size: 13px; color: #047857; line-height: 1.5;">
+              Setting up a BACS Direct Debit mandate does <strong>not</strong> debit money immediately. Once you authorise your Stripe invoice (${displayPrice}), Stripe Bacs takes approximately <strong>7 business days</strong> to confirm with a new mandate (or ~4 business days with an existing mandate). Your membership activates upon confirmation, and you may cancel anytime via your My Account dashboard, email, or phone.
             </p>
           </div>
         ` : ''}
@@ -361,14 +361,14 @@ Senior Ease Digital Ltd
           <h3 style="margin: 0 0 10px 0; color: #334155; font-size: 16px;">📋 Subscription Plan Summary</h3>
           <p style="margin: 6px 0;"><strong>Plan Selected:</strong> ${planName}</p>
           <p style="margin: 6px 0;"><strong>Monthly Rate:</strong> ${displayPrice}/month</p>
-          <p style="margin: 6px 0;"><strong>Payment Method:</strong> ${isBacsTrial ? 'UK BACS Direct Debit (7-Day Trial)' : 'Credit / Debit Card'}</p>
-          <p style="margin: 6px 0;"><strong>Charge Today:</strong> ${isBacsTrial ? '<span style="color: #059669; font-weight: bold;">£0.00 (Trial Active)</span>' : displayPrice}</p>
+          <p style="margin: 6px 0;"><strong>Payment Method:</strong> ${isBacs ? 'UK BACS Direct Debit (via Stripe Invoice)' : 'Credit / Debit Card (via Stripe Invoice)'}</p>
+          <p style="margin: 6px 0;"><strong>Invoice Amount (Due within 7 Days):</strong> ${displayPrice}</p>
           <p style="margin: 6px 0;"><strong>Invoice Attachment:</strong> SeniorEase_Invoice_${customerId}.pdf</p>
         </div>
 
         ${invoiceUrl ? `
           <div style="text-align: center; margin: 28px 0;">
-            <a href="${invoiceUrl}" target="_blank" style="background-color: #0d9488; color: #ffffff; padding: 14px 28px; text-decoration: none; font-weight: bold; font-size: 16px; border-radius: 8px; display: inline-block; box-shadow: 0 4px 6px -1px rgba(13, 148, 136, 0.3);">View Stripe Invoice</a>
+            <a href="${invoiceUrl}" target="_blank" style="background-color: #0d9488; color: #ffffff; padding: 14px 28px; text-decoration: none; font-weight: bold; font-size: 16px; border-radius: 8px; display: inline-block; box-shadow: 0 4px 6px -1px rgba(13, 148, 136, 0.3);">View & Pay Stripe Invoice (${displayPrice})</a>
           </div>
         ` : ''}
 
@@ -376,13 +376,13 @@ Senior Ease Digital Ltd
           <a href="${loginUrl}" target="_blank" style="background-color: #1e293b; color: #ffffff; padding: 12px 24px; text-decoration: none; font-weight: bold; font-size: 14px; border-radius: 8px; display: inline-block;">Access Account Portal</a>
         </div>
 
-        ${isBacsTrial ? `
-          <div style="background-color: #f8fafc; border: 1px border-dashed #cbd5e1; padding: 12px; border-radius: 8px; margin-top: 20px; font-size: 11px; color: #64748b;">
+        ${isBacs ? `
+          <div style="background-color: #f8fafc; border: 1px dashed #cbd5e1; padding: 12px; border-radius: 8px; margin-top: 20px; font-size: 11px; color: #64748b;">
             <strong>The Direct Debit Guarantee:</strong> This Guarantee is offered by all banks and building societies that accept instructions to pay Direct Debits. If an error is made in the payment of your Direct Debit, you are entitled to a full and immediate refund.
           </div>
         ` : ''}
 
-        <p style="font-size: 13px; color: #64748b; margin-top: 24px;">If you have any questions or require guidance, our UK support team is here to help.</p>
+        <p style="font-size: 13px; color: #64748b; margin-top: 24px;">If you have any questions or require guidance, our UK support team is available Monday to Friday, 9:00 AM – 5:30 PM (UK Time).</p>
         <p style="font-size: 13px; color: #64748b; margin: 0;"><strong>Email:</strong> <a href="mailto:${smtpUser || 'support@senioreease.com'}" style="color: #0d9488;">${smtpUser || 'support@senioreease.com'}</a> | <strong>Phone:</strong> +44 (0) 330 401 0019</p>
       </div>
 
@@ -667,7 +667,7 @@ async function startServer() {
         planPrice: planPrice || "£29.99",
         invoiceUrl: paymentUrl,
         paymentMethod,
-        hasFreeTrial: hasFreeTrial !== undefined ? hasFreeTrial : (paymentMethod === 'bacs')
+        hasFreeTrial: Boolean(hasFreeTrial)
       });
 
       res.json({
@@ -833,7 +833,7 @@ async function startServer() {
               </div>
               <p>&copy; 2026 SeniorEase. All rights reserved.</p>
               <p style="margin-top: 10px; font-size: 0.8rem; color: #64748b; max-width: 750px; margin-left: auto; margin-right: auto; line-height: 1.5;">
-                <strong style="color: #2dd4bf;">Important Notice:</strong> SeniorEase (seniorease.com) is a digital technology learning and support SaaS service for older adults. We are an independent UK technology support platform and are <span style="text-decoration: underline; color: #99f6e4;">not affiliated</span> with any senior living, residential care homes, or property discovery platforms.
+                <strong style="color: #2dd4bf;">Important Notice:</strong> SeniorEase (senioreease.com) is a digital technology learning and support SaaS service for older adults. We are an independent UK technology support platform and are <span style="text-decoration: underline; color: #99f6e4;">not affiliated</span> with any senior living, residential care homes, or property discovery platforms.
               </p>
               <p style="margin-top: 15px; display: flex; justify-content: center; flex-wrap: wrap; gap: 15px;">
                 <a href="/terms" style="color: #0d9488; text-decoration: none;">Terms & Conditions</a>
@@ -859,6 +859,7 @@ async function startServer() {
                   <span style="color: #0d9488; font-weight: bold; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.9rem; display: inline-block; padding: 5px 15px; background: #e0f2fe; border-radius: 9999px;">Friendly UK-Based Assistance</span>
                   <h1 style="font-size: 3rem; font-weight: 800; margin-top: 15px; color: #0f172a; tracking: -0.02em;">Digital Education & SeniorEase Subscription for Seniors</h1>
                   <p style="font-size: 1.25rem; color: #475569; max-width: 750px; margin: 20px auto; line-height: 1.6;">SeniorEase is a Software as a Service (SaaS) platform that assists older adults with everyday technology — combining intuitive secure software with friendly digital confidence support.</p>
+                  <p style="font-size: 0.95rem; color: #0f766e; font-weight: 600;">Support Hours: Monday to Friday, 9:00 AM – 5:30 PM (UK Time, GMT/BST)</p>
                   <div style="margin: 30px 0;">
                     <a href="/pricing" style="background: #0d9488; color: white; padding: 14px 28px; text-decoration: none; border-radius: 9999px; font-weight: bold; margin-right: 15px; display: inline-block; box-shadow: 0 4px 6px -1px rgba(13, 148, 136, 0.2);">View Pricing Plans</a>
                     <a href="/contact" style="background: #e2e8f0; color: #1e293b; padding: 14px 28px; text-decoration: none; border-radius: 9999px; font-weight: bold; display: inline-block;">Book Free Intro Call</a>
@@ -909,10 +910,11 @@ async function startServer() {
                       <li>Up to 2 support requests per month</li>
                       <li>Help with smartphones, tablets, or laptops</li>
                       <li>Support via Phone, WhatsApp, or Email</li>
+                      <li>Support Hours: Mon–Fri, 9:00 AM – 5:30 PM (UK Time)</li>
                       <li>Centralized SeniorEase user dashboard</li>
                       <li>Comprehensive digital learning library</li>
                     </ul>
-                    <a href="/pricing" style="display: block; text-align: center; background: #0d9488; color: white; padding: 12px; border-radius: 8px; font-weight: bold; text-decoration: none; margin-top: 30px;">Get Started</a>
+                    <a href="/pricing" style="display: block; text-align: center; background: #0d9488; color: white; padding: 12px; border-radius: 8px; font-weight: bold; text-decoration: none; margin-top: 30px;">Choose Essential Care — £9.99/month</a>
                   </div>
 
                   <!-- Plus Care -->
@@ -928,10 +930,11 @@ async function startServer() {
                       <li>Up to 5 support requests per month</li>
                       <li>1 Scheduled 1-on-1 support/learning call</li>
                       <li>Priority queue handling</li>
+                      <li>Support Hours: Mon–Fri, 9:00 AM – 5:30 PM (UK Time)</li>
                       <li>Comprehensive help with all devices</li>
                       <li>Family notification options</li>
                     </ul>
-                    <a href="/pricing" style="display: block; text-align: center; background: #0d9488; color: white; padding: 12px; border-radius: 8px; font-weight: bold; text-decoration: none; margin-top: 30px;">Get Started</a>
+                    <a href="/pricing" style="display: block; text-align: center; background: #0d9488; color: white; padding: 12px; border-radius: 8px; font-weight: bold; text-decoration: none; margin-top: 30px;">Choose Plus Care — £17.99/month</a>
                   </div>
 
                   <!-- Family Care -->
@@ -946,10 +949,11 @@ async function startServer() {
                       <li>Priority handling & dedicated support team</li>
                       <li>Monthly check-in call with your loved one</li>
                       <li>Assistance setting up video call systems</li>
+                      <li>Support Hours: Mon–Fri, 9:00 AM – 5:30 PM (UK Time)</li>
                       <li>Email/WhatsApp progress updates for family</li>
                       <li>Unlimited learning portal access</li>
                     </ul>
-                    <a href="/pricing" style="display: block; text-align: center; background: #0d9488; color: white; padding: 12px; border-radius: 8px; font-weight: bold; text-decoration: none; margin-top: 30px;">Get Started</a>
+                    <a href="/pricing" style="display: block; text-align: center; background: #0d9488; color: white; padding: 12px; border-radius: 8px; font-weight: bold; text-decoration: none; margin-top: 30px;">Choose Family Care — £29.99/month</a>
                   </div>
                 </div>
 
@@ -959,10 +963,10 @@ async function startServer() {
                     <div style="background: white; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0;">
                       <h3 style="color: #0f172a; font-size: 1.2rem; margin: 0 0 10px 0;">Pay by Direct Debit (Stripe)</h3>
                       <ul style="color: #475569; padding-left: 20px; line-height: 1.6;">
-                        <li>Payments collected securely through Stripe Bacs Direct Debit</li>
-                        <li>Protected by the Direct Debit Guarantee</li>
-                        <li>Advance notice before collections</li>
-                        <li>Easy cancellation process</li>
+                        <li>Setting up a BACS mandate does not collect money immediately</li>
+                        <li>Stripe Bacs takes ~7 business days to confirm a new mandate (~4 business days with an existing mandate)</li>
+                        <li>Protected by the UK Direct Debit Guarantee with advance notice (~3 working days)</li>
+                        <li>Cancel anytime via My Account dashboard, email, or phone (or directly at your bank)</li>
                       </ul>
                     </div>
                     <div style="background: white; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0;">
@@ -976,7 +980,7 @@ async function startServer() {
                     </div>
                   </div>
                   <div style="background: #0f172a; color: white; padding: 20px; border-radius: 12px; margin-top: 20px;">
-                    <p style="margin: 0; font-size: 0.95rem; line-height: 1.6;"><strong>Note: Invoices & Payment Links:</strong> We will send the invoice along with the payment link directly to your registered email address, and you can make the payment as per your desire using your preferred payment method.</p>
+                    <p style="margin: 0; font-size: 0.95rem; line-height: 1.6;"><strong>Note: Invoices & Payment Links:</strong> We send your Stripe invoice (due within 7 days) and payment link directly to your registered email address so you can pay using your preferred method. Support Hours: Monday to Friday, 9:00 AM – 5:30 PM (UK Time, GMT/BST).</p>
                   </div>
                 </div>
               </main>
@@ -1058,7 +1062,7 @@ async function startServer() {
                   </div>
                   <div style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
                     <h3 style="color: #0d9488; margin-top: 0; font-size: 1.4rem; font-weight: bold;">Step 2: Choose Your Support Plan</h3>
-                    <p style="color: #475569; margin-bottom: 0;">Select a monthly support plan that matches your needs. No contracts, cancel anytime with a single click or email.</p>
+                    <p style="color: #475569; margin-bottom: 0;">Select a monthly support plan that matches your needs. No minimum-term contracts; cancel anytime through your My Account dashboard, by email, or by phone (effective at the end of your current paid billing period).</p>
                   </div>
                   <div style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
                     <h3 style="color: #0d9488; margin-top: 0; font-size: 1.4rem; font-weight: bold;">Step 3: Access Dedicated Digital Care</h3>
@@ -1091,7 +1095,11 @@ async function startServer() {
                   </div>
                   <div style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0;">
                     <h3 style="color: #0d9488; margin-top: 0; font-weight: bold;">Can I cancel or change plans?</h3>
-                    <p style="color: #475569; margin-bottom: 0;">Yes, absolutely! You can cancel, upgrade, or downgrade your subscription at any time. Simply sign into your My Account dashboard, click "Cancel Subscription", email support@seniorease.com, or call +44 (0) 330 401 0019. Cancellations take effect at the end of your current paid billing period, so you retain full access until that date and no further payments will be taken.</p>
+                    <p style="color: #475569; margin-bottom: 0;">Yes, absolutely! You can cancel, upgrade, or downgrade your subscription at any time. Simply sign into your My Account dashboard, click "Cancel Subscription", email support@senioreease.com, or call +44 (0) 330 401 0019. Cancellations take effect at the end of your current paid billing period, so you retain full access until that date and no further payments will be taken. Under our 14-day cooling-off period, a full refund is available if no support has begun immediately, or a proportional refund after deducting sessions already provided (processed within 5–10 business days).</p>
+                  </div>
+                  <div style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0;">
+                    <h3 style="color: #0d9488; margin-top: 0; font-weight: bold;">What are your support hours?</h3>
+                    <p style="color: #475569; margin-bottom: 0;">Our UK-based support team is available Monday to Friday, 9:00 AM – 5:30 PM (UK Time, GMT/BST). Requests received outside these hours are handled on the next business day.</p>
                   </div>
                   <div style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0;">
                     <h3 style="color: #0d9488; margin-top: 0; font-weight: bold;">Who is this service designed for?</h3>
@@ -1105,11 +1113,11 @@ async function startServer() {
                   </div>
                   <div style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0;">
                     <h3 style="color: #0d9488; margin-top: 0; font-weight: bold;">When will payment be collected?</h3>
-                    <p style="color: #475569; margin-bottom: 0;">When you set up a Direct Debit mandate with SeniorEase through our secure partner Stripe, your first monthly payment is typically collected within 3 to 5 working days after mandate confirmation. Subsequent monthly payments are automatically collected on or around the same date each month. You will always receive an automated email confirmation prior to any funds being debited from your bank account.</p>
+                    <p style="color: #475569; margin-bottom: 0;">When you register, Stripe emails your invoice (due within 7 days). Setting up a Direct Debit mandate does not collect money immediately from your bank account. Once you submit your BACS Direct Debit details on the Stripe invoice, your first monthly payment is initiated and Stripe Bacs takes approximately 7 business days to confirm when setting up a new mandate (around 4 business days with an existing mandate). Your membership activates once payment confirmation completes, and subsequent monthly payments are collected on or around the same monthly date with advance email notice.</p>
                   </div>
                   <div style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0;">
-                    <h3 style="color: #0d9488; margin-top: 0; font-weight: bold;">How do I cancel my subscription and Direct Debit?</h3>
-                    <p style="color: #475569; margin-bottom: 0;">Cancelling your subscription is simple, transparent, and hassle-free. You can cancel at any time through your SeniorEase My Account dashboard, by emailing support@seniorease.com, or by calling +44 (0) 330 401 0019. Cancellations take effect at the end of your current paid billing period (with full access until that date), and we cancel your Stripe Bacs Direct Debit mandate so no further automated payments are taken afterward. Furthermore, you retain the absolute right under UK banking rules to cancel the Direct Debit instruction directly with your bank or building society at any time.</p>
+                    <h3 style="color: #0d9488; margin-top: 0; font-weight: bold;">How do I cancel my subscription vs cancelling Direct Debit at my bank?</h3>
+                    <p style="color: #475569; margin-bottom: 0;">Cancelling your SeniorEase subscription (via your My Account dashboard, emailing support@senioreease.com, or calling +44 (0) 330 401 0019) ends your membership at the end of your current paid billing period and instructs Stripe to stop future collections. By contrast, cancelling a Direct Debit instruction directly at your bank stops bank collections immediately under UK banking rules, but does not automatically notify SeniorEase — so please also cancel with us directly so your billing record stays up to date.</p>
                   </div>
                   <div style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0;">
                     <h3 style="color: #0d9488; margin-top: 0; font-weight: bold;">Will I receive advance notice before collections?</h3>
@@ -1130,7 +1138,7 @@ async function startServer() {
           `;
         } else if (normalizedPath === "/contact") {
           pageTitle = "Contact Support | SeniorEase - Here to Assist You";
-          pageDescription = "Get in touch with the SeniorEase support team. Phone us on +44 330 401 0019, email support@seniorease.com, or book an introductory call.";
+          pageDescription = "Get in touch with the SeniorEase support team. Phone us on +44 330 401 0019, email support@senioreease.com, or book an introductory call.";
           staticHTML = `
             <div style="font-family: system-ui, -apple-system, sans-serif; color: #1e293b; background-color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column;">
               ${getHeader("contact")}
@@ -1142,9 +1150,9 @@ async function startServer() {
                 <div style="background: white; padding: 35px; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
                   <h2 style="font-size: 1.5rem; color: #1e293b; margin-top: 0; margin-bottom: 20px; font-weight: bold;">Contact Information</h2>
                   <p style="font-size: 1.1rem; color: #334155; margin-bottom: 15px;"><strong>Telephone Support:</strong> <a href="tel:+443304010019" style="color: #0d9488; text-decoration: none; font-weight: 600;">+44 (0) 330 401 0019</a></p>
-                  <p style="font-size: 1.1rem; color: #334155; margin-bottom: 15px;"><strong>Email Support:</strong> <a href="mailto:support@seniorease.com" style="color: #0d9488; text-decoration: none; font-weight: 600;">support@seniorease.com</a></p>
+                  <p style="font-size: 1.1rem; color: #334155; margin-bottom: 15px;"><strong>Email Support:</strong> <a href="mailto:support@senioreease.com" style="color: #0d9488; text-decoration: none; font-weight: 600;">support@senioreease.com</a></p>
                   <p style="font-size: 1.1rem; color: #334155; margin-bottom: 15px;"><strong>Business Address:</strong> SeniorEase, 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
-                  <p style="font-size: 1.1rem; color: #334155; margin-bottom: 0;"><strong>Office Hours:</strong> Monday - Friday, 9:00 AM - 5:00 PM GMT</p>
+                  <p style="font-size: 1.1rem; color: #334155; margin-bottom: 0;"><strong>Office Hours:</strong> Monday to Friday, 9:00 AM – 5:30 PM (UK Time, GMT/BST)</p>
                 </div>
               </main>
               ${footerHTML}
@@ -1162,9 +1170,9 @@ async function startServer() {
                   <p style="margin: 0;"><strong>Effective Date:</strong> 01 June 2026</p>
                   <p style="margin: 5px 0 0 0;"><strong>Company Name:</strong> SeniorEase</p>
                   <p style="margin: 5px 0 0 0;"><strong>Registered/Trading Address:</strong> 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
-                  <p style="margin: 5px 0 0 0;"><strong>Contact:</strong> support@seniorease.com | +44 (0) 330 401 0019</p>
+                  <p style="margin: 5px 0 0 0;"><strong>Contact:</strong> support@senioreease.com | +44 (0) 330 401 0019</p>
                 </div>
-                <p>These Terms & Conditions ("Terms") govern your access to and use of the SeniorEase website (seniorease.com) and the digital technology learning and support services we provide ("Services"). By registering for an account, booking a session, or purchasing a subscription, you agree to be bound by these Terms. If you do not agree, please do not use our Services.</p>
+                <p>These Terms & Conditions ("Terms") govern your access to and use of the SeniorEase website (senioreease.com) and the digital technology learning and support services we provide ("Services"). By registering for an account, booking a session, or purchasing a subscription, you agree to be bound by these Terms. If you do not agree, please do not use our Services.</p>
                 <h2>1. About Our Services</h2>
                 <p>SeniorEase is a Software as a Service (SaaS) platform providing digital technology education and support for older adults in the United Kingdom, including but not limited to:</p>
                 <ul>
@@ -1188,7 +1196,7 @@ async function startServer() {
                   <li>We reserve the right to change subscription pricing with at least 30 days' written notice before the change takes effect for existing subscribers.</li>
                 </ul>
                 <h2>4. Cancellations and Refunds</h2>
-                <p>You may cancel your subscription at any time through your My Account dashboard, by emailing support@seniorease.com, or by calling +44 (0) 330 401 0019, with zero cancellation fees. Unless you are exercising your 14-day statutory cooling-off right, cancellations take effect at the end of your current paid billing period—you retain full access until that date, and no further recurring payments will be taken afterward. Full cancellation and refund terms are set out in our separate Refund & Cancellation Policy, which forms part of these Terms.</p>
+                <p>You may cancel your subscription at any time through your My Account dashboard, by emailing support@senioreease.com, or by calling +44 (0) 330 401 0019, with zero cancellation fees. Unless you are exercising your 14-day statutory cooling-off right, cancellations take effect at the end of your current paid billing period—you retain full access until that date, and no further recurring payments will be taken afterward. Full cancellation and refund terms are set out in our separate Refund & Cancellation Policy, which forms part of these Terms.</p>
                 <h2>5. Customer Responsibilities</h2>
                 <p>You agree to:</p>
                 <ul>
@@ -1197,7 +1205,7 @@ async function startServer() {
                   <li>Not share account access with individuals outside your household without our consent.</li>
                 </ul>
                 <h2>6. Family Notifications</h2>
-                <p>Where enabled, SeniorEase may share training logs and learning progress with a nominated family member or carer, solely for the purpose of providing reassurance and support. This feature requires the explicit consent of the senior customer and can be switched off at any time by contacting support@seniorease.com.</p>
+                <p>Where enabled, SeniorEase may share training logs and learning progress with a nominated family member or carer, solely for the purpose of providing reassurance and support. This feature requires the explicit consent of the senior customer and can be switched off at any time by contacting support@senioreease.com.</p>
                 <h2>7. Limitation of Liability</h2>
                 <ul>
                   <li>SeniorEase provides technology education and guidance on a reasonable-skill-and-care basis but does not guarantee specific outcomes (e.g. complete elimination of scam risk).</li>
@@ -1215,7 +1223,7 @@ async function startServer() {
                 <h2>12. Intellectual Property</h2>
                 <p>All website content, logos, branding, software, graphics, text, and training materials are owned by or licensed to SeniorEase and are protected by applicable intellectual property laws. You may not copy, reproduce, distribute, or modify any content without our prior written permission.</p>
                 <h2>13. Contact Us</h2>
-                <p>Questions about these Terms can be sent to:<br /><strong>Email:</strong> support@seniorease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
+                <p>Questions about these Terms can be sent to:<br /><strong>Email:</strong> support@senioreease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
               </main>
               ${footerHTML}
             </div>
@@ -1230,13 +1238,13 @@ async function startServer() {
                 <h1 style="font-size: 2.8rem; font-weight: 800; color: #0f172a;">Privacy Policy</h1>
                 <div style="background: #f1f5f9; padding: 20px; border-radius: 12px; margin: 20px 0; border: 1px solid #e2e8f0;">
                   <p style="margin: 0;"><strong>Effective Date:</strong> 01 June 2026</p>
-                  <p style="margin: 5px 0 0 0;"><strong>Website:</strong> https://www.seniorease.com</p>
+                  <p style="margin: 5px 0 0 0;"><strong>Website:</strong> https://www.senioreease.com</p>
                   <p style="margin: 5px 0 0 0;"><strong>Company Name:</strong> SeniorEase</p>
-                  <p style="margin: 5px 0 0 0;"><strong>Email:</strong> privacy@seniorease.com</p>
+                  <p style="margin: 5px 0 0 0;"><strong>Email:</strong> privacy@senioreease.com</p>
                   <p style="margin: 5px 0 0 0;"><strong>Telephone:</strong> +44 (0) 330 401 0019</p>
                 </div>
                 <p>SeniorEase respects your privacy and is committed to protecting your personal information. This Privacy Policy explains how we collect, use, store, protect, and share your personal data when you visit our website, create an account, purchase a subscription, receive digital training or support from us, or contact our support team.</p>
-                <p>This policy applies to all users of seniorease.com and our associated Services, and is written to comply with the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018.</p>
+                <p>This policy applies to all users of senioreease.com and our associated Services, and is written to comply with the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018.</p>
                 <h2>1. Information We Collect</h2>
                 <p>We only collect the minimum information necessary to provide secure, reliable support. This includes:</p>
                 <ul>
@@ -1265,9 +1273,9 @@ async function startServer() {
                   <li><strong>Legitimate interests:</strong> to improve our Services, prevent fraud, and maintain the security of our systems</li>
                   <li><strong>Legal obligation:</strong> where we must retain records for tax, accounting, or regulatory purposes</li>
                 </ul>
-                <p>You may withdraw consent at any time by contacting privacy@seniorease.com; this will not affect the lawfulness of processing carried out before withdrawal.</p>
+                <p>You may withdraw consent at any time by contacting privacy@senioreease.com; this will not affect the lawfulness of processing carried out before withdrawal.</p>
                 <h2>4. Family and Carer Notifications</h2>
-                <p>Where enabled, we share training progress and session summaries with a nominated family member or carer. This is only done with the explicit, informed consent of the senior customer at the time of sign-up; and limited to training/session summaries — not full session content or sensitive personal disclosures. This feature can be switched off at any time by contacting privacy@seniorease.com.</p>
+                <p>Where enabled, we share training progress and session summaries with a nominated family member or carer. This is only done with the explicit, informed consent of the senior customer at the time of sign-up; and limited to training/session summaries — not full session content or sensitive personal disclosures. This feature can be switched off at any time by contacting privacy@senioreease.com.</p>
                 <h2>5. Sharing Your Information</h2>
                 <p>We do not sell your personal data. We share information only with:</p>
                 <ul>
@@ -1287,7 +1295,7 @@ async function startServer() {
                 </ul>
                 <h2>8. Your Rights</h2>
                 <p>Under UK GDPR, you have the right to access the personal data we hold about you, request correction of inaccurate data, request erasure of your data ("right to be forgotten"), object to or restrict certain processing, request data portability, withdraw consent at any time, or lodge a complaint with the Information Commissioner's Office (ICO) at ico.org.uk if you believe your data has been mishandled.</p>
-                <p>To exercise any of these rights, contact privacy@seniorease.com. We aim to respond within one month, as required by law.</p>
+                <p>To exercise any of these rights, contact privacy@senioreease.com. We aim to respond within one month, as required by law.</p>
                 <h2>9. Cookies</h2>
                 <p>Our website uses cookies to support core functionality and, where applicable, analytics. You can control or disable cookies through your browser settings. For details on the specific cookies we use, see our Cookie Policy (or the cookie banner presented on first visit).</p>
                 <h2>10. Children's Privacy</h2>
@@ -1297,7 +1305,7 @@ async function startServer() {
                 <h2>12. Changes to This Policy</h2>
                 <p>We may update this Privacy Policy from time to time. Material changes will be notified by email or via a notice on our website at least 14 days before they take effect. The "Effective Date" at the top of this page will always reflect the latest version.</p>
                 <h2>13. Contact Us</h2>
-                <p>If you have any questions about this Privacy Policy or how we handle your data:<br /><strong>Email:</strong> privacy@seniorease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
+                <p>If you have any questions about this Privacy Policy or how we handle your data:<br /><strong>Email:</strong> privacy@senioreease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
                 <p>You may also contact the ICO directly at ico.org.uk if you are not satisfied with our response.</p>
               </main>
               ${footerHTML}
@@ -1314,21 +1322,22 @@ async function startServer() {
                 <div style="background: #f1f5f9; padding: 20px; border-radius: 12px; margin: 20px 0; border: 1px solid #e2e8f0;">
                   <p style="margin: 0;"><strong>Effective Date:</strong> 01 June 2026</p>
                   <p style="margin: 5px 0 0 0;"><strong>Company Name:</strong> SeniorEase</p>
-                  <p style="margin: 5px 0 0 0;"><strong>Email:</strong> support@seniorease.com</p>
+                  <p style="margin: 5px 0 0 0;"><strong>Email:</strong> support@senioreease.com</p>
                 </div>
                 <h2>1. Free Introductory Call</h2>
                 <p>Our free introductory call carries no charge and no obligation to continue. No refund is applicable as no payment is taken.</p>
                 <h2>2. Cancelling a Subscription</h2>
                 <ul>
-                  <li>You may cancel your subscription at any time by logging into your My Account dashboard, emailing support@seniorease.com, or calling +44 (0) 330 401 0019.</li>
+                  <li>You may cancel your subscription at any time by logging into your My Account dashboard, emailing support@senioreease.com, or calling +44 (0) 330 401 0019.</li>
                   <li>Cancellations are confirmed promptly and take effect at the end of your current paid billing period. You will continue to have full access to your Services until that date, and no further payments will be taken afterward (any recurring card billing or Stripe BACS Direct Debit mandate is cancelled so no future collections occur).</li>
+                  <li><strong>Cancelling at your bank vs cancelling with SeniorEase:</strong> Cancelling a Direct Debit instruction directly with your bank stops future bank collections immediately under UK banking rules, but does not automatically notify SeniorEase — please cancel through SeniorEase directly as well so your membership ends cleanly.</li>
                   <li>SeniorEase operates on flexible month-to-month plans with no minimum-term lock-in contracts and no cancellation fees.</li>
                 </ul>
                 <h2>3. Cooling-Off Period (Right to Cancel)</h2>
                 <p>In line with the UK Consumer Contracts Regulations 2013, if you are a consumer purchasing a subscription remotely (e.g. online or by phone), you have the right to cancel within <strong>14 days</strong> of your purchase for a full refund, provided the Service has not been fully delivered within that period with your express consent to begin immediately.</p>
                 <ul>
                   <li>If you request that support begins immediately within the 14-day window and later cancel, we may deduct a reasonable amount reflecting the sessions or support already provided.</li>
-                  <li>To exercise this right, contact us at support@seniorease.com within 14 days of purchase.</li>
+                  <li>To exercise this right, contact us at support@senioreease.com within 14 days of purchase.</li>
                 </ul>
                 <h2>4. Refunds Outside the Cooling-Off Period</h2>
                 <p>After the 14-day cooling-off period, subscription fees are generally non-refundable for the current billing period, except in the following cases:</p>
@@ -1345,7 +1354,7 @@ async function startServer() {
                 <h2>6. Family/Third-Party Purchasers</h2>
                 <p>Where a subscription is purchased by a family member on behalf of a senior relative, refund and cancellation requests may be made by either the purchaser or the service recipient, provided identity can be reasonably confirmed.</p>
                 <h2>7. Disputing a Charge</h2>
-                <p>If you believe a charge is incorrect, please contact us first at support@seniorease.com before raising a dispute with your bank or card provider — most issues can be resolved directly and more quickly this way. We aim to acknowledge all billing queries within 2 business days.</p>
+                <p>If you believe a charge is incorrect, please contact us first at support@senioreease.com before raising a dispute with your bank or card provider — most issues can be resolved directly and more quickly this way. We aim to acknowledge all billing queries within 2 business days.</p>
                 <h2>8. Changes to This Policy</h2>
                 <p>We may update this policy from time to time. Any changes will be posted on this page with a revised effective date, and material changes affecting existing subscribers will be communicated by email at least 14 days in advance.</p>
               </main>
@@ -1362,9 +1371,9 @@ async function startServer() {
                 <h1 style="font-size: 2.8rem; font-weight: 800; color: #0f172a;">Service Level Agreement (SLA)</h1>
                 <div style="background: #f1f5f9; padding: 20px; border-radius: 12px; margin: 20px 0; border: 1px solid #e2e8f0;">
                   <p style="margin: 0;"><strong>Effective Date:</strong> 01 June 2026</p>
-                  <p style="margin: 5px 0 0 0;"><strong>Website:</strong> https://www.seniorease.com</p>
+                  <p style="margin: 5px 0 0 0;"><strong>Website:</strong> https://www.senioreease.com</p>
                   <p style="margin: 5px 0 0 0;"><strong>Company Name:</strong> SeniorEase</p>
-                  <p style="margin: 5px 0 0 0;"><strong>Email:</strong> support@seniorease.com</p>
+                  <p style="margin: 5px 0 0 0;"><strong>Email:</strong> support@senioreease.com</p>
                   <p style="margin: 5px 0 0 0;"><strong>Telephone:</strong> +44 (0) 330 401 0019</p>
                 </div>
                 <h2>1. Introduction</h2>
@@ -1379,7 +1388,7 @@ async function startServer() {
                 </ul>
                 <h2>3. Support Hours</h2>
                 <ul>
-                  <li><strong>Standard support hours:</strong> Monday to Friday, 9:00 AM – 5:00 PM GMT/BST</li>
+                  <li><strong>Standard support hours:</strong> Monday to Friday, 9:00 AM – 5:30 PM (UK Time, GMT/BST)</li>
                   <li>Support requests received outside these hours will be addressed on the next business day.</li>
                   <li>Scheduled tutoring sessions may be booked within standard support hours, subject to availability.</li>
                 </ul>
@@ -1403,7 +1412,7 @@ async function startServer() {
                 <p>This SLA does not guarantee or cover: faults or limitations of the customer's own device, software, or internet connection; issues arising from third-party apps or services outside SeniorEase's control (e.g. WhatsApp, Zoom, the customer's email provider); complete prevention of scams or fraud — we provide training and guidance, not a guarantee of outcome; delays caused by circumstances outside our reasonable control (e.g. network outages, extreme weather).</p>
                 <h2>8. Escalation Process</h2>
                 <p>If a customer is not satisfied with the resolution of a support request:<br />
-                1. Contact support@seniorease.com referencing the original request.<br />
+                1. Contact support@senioreease.com referencing the original request.<br />
                 2. If unresolved within 5 business days, the matter will be escalated to a senior member of the support team for review.<br />
                 3. If still unresolved, the customer may raise the matter formally in writing, and SeniorEase will respond with a final position within 10 business days.</p>
                 <h2>9. Remedies for Missed Commitments</h2>
@@ -1411,7 +1420,7 @@ async function startServer() {
                 <h2>10. Reviews and Changes to This SLA</h2>
                 <p>This SLA is reviewed periodically and may be updated to reflect changes in our Services. Material changes will be communicated to active subscribers by email at least 14 days before they take effect.</p>
                 <h2>11. Contact Us</h2>
-                <p><strong>Email:</strong> support@seniorease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
+                <p><strong>Email:</strong> support@senioreease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
               </main>
               ${footerHTML}
             </div>
@@ -1428,12 +1437,12 @@ async function startServer() {
                 <div style="background: #f1f5f9; padding: 20px; border-radius: 12px; margin: 20px 0; border: 1px solid #e2e8f0;">
                   <p style="margin: 0;"><strong>Effective Date:</strong> 01 June 2026</p>
                   <p style="margin: 5px 0 0 0;"><strong>Company Name:</strong> SeniorEase</p>
-                  <p style="margin: 5px 0 0 0;"><strong>Website:</strong> https://www.seniorease.com</p>
-                  <p style="margin: 5px 0 0 0;"><strong>Email:</strong> support@seniorease.com</p>
+                  <p style="margin: 5px 0 0 0;"><strong>Website:</strong> https://www.senioreease.com</p>
+                  <p style="margin: 5px 0 0 0;"><strong>Email:</strong> support@senioreease.com</p>
                   <p style="margin: 5px 0 0 0;"><strong>Telephone:</strong> +44 (0) 330 401 0019</p>
                 </div>
                 <h2>1. Introduction & Brand Identity Notice</h2>
-                <p>SeniorEase (seniorease.com) is an independent UK digital technology learning and support SaaS service for older adults.</p>
+                <p>SeniorEase (senioreease.com) is an independent UK digital technology learning and support SaaS service for older adults.</p>
                 <ul>
                   <li>We are not affiliated with any senior living provider, residential care home, or property discovery platform, including any similarly named business or service operating under the "SeniorEase" name elsewhere.</li>
                   <li>We are not part of, endorsed by, or affiliated with the NHS, any NHS trust, or any other public healthcare body. Any reference to health, wellbeing, or safeguarding standards on our website reflects our own internal practices, not a formal certification, partnership, or endorsement.</li>
@@ -1473,7 +1482,7 @@ async function startServer() {
                 <h2>7. Changes to This Disclaimer</h2>
                 <p>We may update this Disclaimer from time to time to reflect changes in our Services or applicable law. The "Effective Date" above will always reflect the most recent version.</p>
                 <h2>8. Contact Us</h2>
-                <p><strong>Email:</strong> support@seniorease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
+                <p><strong>Email:</strong> support@senioreease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
               </main>
               ${footerHTML}
             </div>
@@ -1489,8 +1498,8 @@ async function startServer() {
                 <div style="background: #f1f5f9; padding: 20px; border-radius: 12px; margin: 20px 0; border: 1px solid #e2e8f0;">
                   <p style="margin: 0;"><strong>Effective Date:</strong> 01 June 2026</p>
                   <p style="margin: 5px 0 0 0;"><strong>Company Name:</strong> SeniorEase</p>
-                  <p style="margin: 5px 0 0 0;"><strong>Website:</strong> https://www.seniorease.com</p>
-                  <p style="margin: 5px 0 0 0;"><strong>Email:</strong> privacy@seniorease.com</p>
+                  <p style="margin: 5px 0 0 0;"><strong>Website:</strong> https://www.senioreease.com</p>
+                  <p style="margin: 5px 0 0 0;"><strong>Email:</strong> privacy@senioreease.com</p>
                   <p style="margin: 5px 0 0 0;"><strong>Telephone:</strong> +44 (0) 330 401 0019</p>
                 </div>
                 <p style="font-size: 1.1rem; color: #475569;">This page summarises how SeniorEase complies with the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018. For the full legal detail on what we collect, why, and how, please see our <a href="/privacy" style="color: #0d9488; text-decoration: none; font-weight: 600;">Privacy Policy</a>.</p>
@@ -1506,7 +1515,7 @@ async function startServer() {
                 </ul>
                 <h2>3. Data Protection Contact</h2>
                 <p>For any question about how your data is handled, or to exercise your rights under UK GDPR:</p>
-                <p><strong>Email:</strong> privacy@seniorease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019</p>
+                <p><strong>Email:</strong> privacy@senioreease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019</p>
                 <p>We aim to acknowledge data protection queries within 5 business days and resolve formal requests within one calendar month, as required by law.</p>
                 <h2>4. Your Right to Complain</h2>
                 <p>If you're ever unhappy with how we've handled your personal data, we'd like the chance to put it right directly — but you also have the right to complain to the UK's independent regulator:</p>
@@ -1528,9 +1537,9 @@ async function startServer() {
                 <div style="background: #f1f5f9; padding: 20px; border-radius: 12px; margin: 20px 0; border: 1px solid #e2e8f0;">
                   <p style="margin: 0; font-size: 1.1rem;"><strong>Commitment to Accessibility, Privacy and Good Practice</strong></p>
                   <p style="margin: 8px 0 0 0;"><strong>Effective Date:</strong> 01 June 2026</p>
-                  <p style="margin: 5px 0 0 0;"><strong>Website:</strong> https://www.seniorease.com</p>
+                  <p style="margin: 5px 0 0 0;"><strong>Website:</strong> https://www.senioreease.com</p>
                   <p style="margin: 5px 0 0 0;"><strong>Company Name:</strong> SeniorEase</p>
-                  <p style="margin: 5px 0 0 0;"><strong>Email:</strong> support@seniorease.com</p>
+                  <p style="margin: 5px 0 0 0;"><strong>Email:</strong> support@senioreease.com</p>
                   <p style="margin: 5px 0 0 0;"><strong>Telephone:</strong> +44 (0) 330 401 0019</p>
                 </div>
                 <div style="background: #fffbeb; padding: 15px 20px; border-radius: 12px; border: 1px solid #fde68a; color: #78350f; margin-bottom: 25px;">
@@ -1546,7 +1555,7 @@ async function startServer() {
                   <li>Patient, jargon-free verbal explanations during support sessions</li>
                   <li>Flexibility to accommodate hearing, vision, or mobility considerations on request</li>
                 </ul>
-                <p>We welcome feedback on how we can make our Services more accessible — contact support@seniorease.com with any suggestions.</p>
+                <p>We welcome feedback on how we can make our Services more accessible — contact support@senioreease.com with any suggestions.</p>
                 <h2>3. Safeguarding and Vulnerable Adults</h2>
                 <p>We recognise that many of our customers may be vulnerable due to age, isolation, or unfamiliarity with technology. Because of this:</p>
                 <ul>
@@ -1563,9 +1572,9 @@ async function startServer() {
                   <li>Staff conduct is expected to reflect patience, respect, and clarity at all times, particularly given the nature of our customer base.</li>
                 </ul>
                 <h2>6. Continuous Improvement</h2>
-                <p>We review our practices periodically, incorporating customer feedback, to ensure our Services remain safe, accessible, and appropriate for the people we support. Suggestions can be sent to support@seniorease.com at any time.</p>
+                <p>We review our practices periodically, incorporating customer feedback, to ensure our Services remain safe, accessible, and appropriate for the people we support. Suggestions can be sent to support@senioreease.com at any time.</p>
                 <h2>7. Contact Us</h2>
-                <p><strong>Email:</strong> support@seniorease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
+                <p><strong>Email:</strong> support@senioreease.com<br /><strong>Phone:</strong> +44 (0) 330 401 0019<br /><strong>Address:</strong> SeniorEase, 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
               </main>
               ${footerHTML}
             </div>
@@ -1600,7 +1609,7 @@ async function startServer() {
         );
 
         // 5. Replace og:url tag if present
-        const fullUrl = `https://www.seniorease.com${normalizedPath === "/" ? "" : normalizedPath}`;
+        const fullUrl = `https://www.senioreease.com${normalizedPath === "/" ? "" : normalizedPath}`;
         modifiedHtml = modifiedHtml.replace(
           /<meta\s+property="og:url"\s+content=".*?"\s*\/?>/gi,
           `<meta property="og:url" content="${fullUrl}" />`

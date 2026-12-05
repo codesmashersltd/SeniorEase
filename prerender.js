@@ -73,6 +73,7 @@ const routes = [
             <span style="color: #0d9488; font-weight: bold; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.9rem; display: inline-block; padding: 5px 15px; background: #e0f2fe; border-radius: 9999px;">Friendly UK-Based Assistance</span>
             <h1 style="font-size: 3rem; font-weight: 800; margin-top: 15px; color: #0f172a; tracking: -0.02em;">Digital Education & Gentle Tech Support for Seniors</h1>
             <p style="font-size: 1.25rem; color: #475569; max-width: 750px; margin: 20px auto; line-height: 1.6;">SeniorEase is a Software as a Service (SaaS) platform that assists older adults with everyday technology — combining intuitive secure software with friendly digital confidence support.</p>
+            <p style="font-size: 0.95rem; color: #0f766e; font-weight: 600;">Support Hours: Monday to Friday, 9:00 AM – 5:30 PM (UK Time, GMT/BST)</p>
             <div style="margin: 30px 0;">
               <a href="/pricing" style="background: #0d9488; color: white; padding: 14px 28px; text-decoration: none; border-radius: 9999px; font-weight: bold; margin-right: 15px; display: inline-block; box-shadow: 0 4px 6px -1px rgba(13, 148, 136, 0.2);">View Pricing Plans</a>
               <a href="/contact" style="background: #e2e8f0; color: #1e293b; padding: 14px 28px; text-decoration: none; border-radius: 9999px; font-weight: bold; display: inline-block;">Book Free Intro Call</a>
@@ -125,10 +126,11 @@ const routes = [
                 <li>Up to 2 support requests per month</li>
                 <li>Help with smartphones, tablets, or laptops</li>
                 <li>Support via Phone, WhatsApp, or Email</li>
+                <li>Support Hours: Mon–Fri, 9:00 AM – 5:30 PM (UK Time)</li>
                 <li>Centralized SeniorEase user dashboard</li>
                 <li>Comprehensive digital learning library</li>
               </ul>
-              <a href="/pricing" style="display: block; text-align: center; background: #0d9488; color: white; padding: 12px; border-radius: 8px; font-weight: bold; text-decoration: none; margin-top: 30px;">Get Started</a>
+              <a href="/pricing" style="display: block; text-align: center; background: #0d9488; color: white; padding: 12px; border-radius: 8px; font-weight: bold; text-decoration: none; margin-top: 30px;">Choose Essential Care — £9.99/month</a>
             </div>
 
             <!-- Plus Care -->
@@ -144,10 +146,11 @@ const routes = [
                 <li>Up to 5 support requests per month</li>
                 <li>1 Scheduled 1-on-1 support/learning call</li>
                 <li>Priority queue handling</li>
+                <li>Support Hours: Mon–Fri, 9:00 AM – 5:30 PM (UK Time)</li>
                 <li>Comprehensive help with all devices</li>
                 <li>Family notification options</li>
               </ul>
-              <a href="/pricing" style="display: block; text-align: center; background: #0d9488; color: white; padding: 12px; border-radius: 8px; font-weight: bold; text-decoration: none; margin-top: 30px;">Get Started</a>
+              <a href="/pricing" style="display: block; text-align: center; background: #0d9488; color: white; padding: 12px; border-radius: 8px; font-weight: bold; text-decoration: none; margin-top: 30px;">Choose Plus Care — £17.99/month</a>
             </div>
 
             <!-- Family Care -->
@@ -162,10 +165,11 @@ const routes = [
                 <li>Priority handling & dedicated support team</li>
                 <li>Monthly check-in call with your loved one</li>
                 <li>Assistance setting up video call systems</li>
+                <li>Support Hours: Mon–Fri, 9:00 AM – 5:30 PM (UK Time)</li>
                 <li>Email/WhatsApp progress updates for family</li>
                 <li>Unlimited learning portal access</li>
               </ul>
-              <a href="/pricing" style="display: block; text-align: center; background: #0d9488; color: white; padding: 12px; border-radius: 8px; font-weight: bold; text-decoration: none; margin-top: 30px;">Get Started</a>
+              <a href="/pricing" style="display: block; text-align: center; background: #0d9488; color: white; padding: 12px; border-radius: 8px; font-weight: bold; text-decoration: none; margin-top: 30px;">Choose Family Care — £29.99/month</a>
             </div>
           </div>
 
@@ -173,12 +177,12 @@ const routes = [
             <h2 style="font-size: 1.8rem; font-weight: bold; color: #0f172a; text-align: center; margin-bottom: 20px;">Payment Methods & Options</h2>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
               <div style="background: white; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0;">
-                <h3 style="color: #0f172a; font-size: 1.2rem; margin: 0 0 10px 0;">Pay by Direct Debit (GoCardless)</h3>
+                <h3 style="color: #0f172a; font-size: 1.2rem; margin: 0 0 10px 0;">Pay by Direct Debit (Stripe)</h3>
                 <ul style="color: #475569; padding-left: 20px; line-height: 1.6;">
-                  <li>Payments collected securely through GoCardless</li>
-                  <li>Protected by the Direct Debit Guarantee</li>
-                  <li>Advance notice before collections</li>
-                  <li>Easy cancellation process</li>
+                  <li>Setting up a BACS mandate does not collect money immediately</li>
+                  <li>Stripe Bacs takes ~7 business days to confirm a new mandate (~4 business days with an existing mandate)</li>
+                  <li>Protected by the UK Direct Debit Guarantee with advance notice (~3 working days)</li>
+                  <li>Cancel anytime via My Account dashboard, email, or phone (or directly at your bank)</li>
                 </ul>
               </div>
               <div style="background: white; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0;">
@@ -192,7 +196,7 @@ const routes = [
               </div>
             </div>
             <div style="background: #0f172a; color: white; padding: 20px; border-radius: 12px; margin-top: 20px;">
-              <p style="margin: 0; font-size: 0.95rem; line-height: 1.6;"><strong>Note: Invoices & Payment Links:</strong> We will send the invoice along with the payment link directly to your registered email address, and you can make the payment as per your desire using your preferred payment method.</p>
+              <p style="margin: 0; font-size: 0.95rem; line-height: 1.6;"><strong>Note: Invoices & Payment Links:</strong> We send your Stripe invoice (due within 7 days) and payment link directly to your registered email address so you can pay using your preferred method. Support Hours: Monday to Friday, 9:00 AM – 5:30 PM (UK Time, GMT/BST).</p>
             </div>
           </div>
         </main>
@@ -310,7 +314,7 @@ const routes = [
             </div>
             <div style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
               <h3 style="color: #0d9488; margin-top: 0; font-size: 1.4rem; font-weight: bold;">Step 2: Choose Your Support Plan</h3>
-              <p style="color: #475569; margin-bottom: 0;">Select a monthly support plan that matches your needs. No contracts, cancel anytime with a single click or email.</p>
+              <p style="color: #475569; margin-bottom: 0;">Select a monthly support plan that matches your needs. No minimum-term contracts; cancel anytime through your My Account dashboard, by email, or by phone (effective at the end of your current paid billing period).</p>
             </div>
             <div style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
               <h3 style="color: #0d9488; margin-top: 0; font-size: 1.4rem; font-weight: bold;">Step 3: Access Dedicated Digital Care</h3>
@@ -341,11 +345,15 @@ const routes = [
             </div>
             <div style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0;">
               <h3 style="color: #0d9488; margin-top: 0; font-weight: bold;">How does billing work?</h3>
-              <p style="color: #475569; margin-bottom: 0;">Subscriptions are processed securely via Stripe or GoCardless Direct Debit. Payments are billed automatically on a rolling monthly basis on the date you subscribe. There are absolutely no contracts or hidden fees.</p>
+              <p style="color: #475569; margin-bottom: 0;">Subscriptions are processed securely via Stripe Card or Stripe Bacs Direct Debit. Payments are billed automatically on a rolling monthly basis once your invoice is paid. There are absolutely no minimum-term contracts or hidden fees.</p>
             </div>
             <div style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0;">
               <h3 style="color: #0d9488; margin-top: 0; font-weight: bold;">Can I cancel or change plans?</h3>
-              <p style="color: #475569; margin-bottom: 0;">Yes, absolutely! You can cancel, upgrade, or downgrade your subscription at any time. Simply sign into your My Account dashboard, click "Cancel Subscription", email support@seniorease.com, or call +44 (0) 330 401 0019. Cancellations take effect at the end of your current paid billing period, so you retain full access until that date and no further payments will be taken.</p>
+              <p style="color: #475569; margin-bottom: 0;">Yes, absolutely! You can cancel, upgrade, or downgrade your subscription at any time. Simply sign into your My Account dashboard, click "Cancel Subscription", email support@senioreease.com, or call +44 (0) 330 401 0019. Cancellations take effect at the end of your current paid billing period, so you retain full access until that date and no further payments will be taken. Under our 14-day cooling-off period, a full refund is available if no support has begun immediately, or a proportional refund after deducting sessions already provided (processed within 5–10 business days).</p>
+            </div>
+            <div style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0;">
+              <h3 style="color: #0d9488; margin-top: 0; font-weight: bold;">What are your support hours?</h3>
+              <p style="color: #475569; margin-bottom: 0;">Our UK-based support team is available Monday to Friday, 9:00 AM – 5:30 PM (UK Time, GMT/BST). Requests received outside these hours are handled on the next business day.</p>
             </div>
             <div style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0;">
               <h3 style="color: #0d9488; margin-top: 0; font-weight: bold;">Who is this service designed for?</h3>
@@ -355,27 +363,27 @@ const routes = [
             <h2 style="font-size: 1.8rem; font-weight: bold; color: #0f172a; margin-top: 30px; margin-bottom: 10px;">Direct Debit & Payment FAQs</h2>
             <div style="background: #0f172a; color: white; padding: 25px; border-radius: 12px; border: 1px solid #1e293b; margin-bottom: 10px;">
               <h3 style="color: #2dd4bf; margin-top: 0; font-weight: bold;">Protected by the UK Direct Debit Guarantee</h3>
-              <p style="color: #94a3b8; margin-bottom: 0; line-height: 1.6;">All Direct Debit collections are processed securely by GoCardless and are fully protected by the UK Consumer Direct Debit Guarantee. You receive advance notice prior to any collection, and you are entitled to an immediate refund from your bank in the unlikely event of any error.</p>
+              <p style="color: #94a3b8; margin-bottom: 0; line-height: 1.6;">All Direct Debit collections are processed securely by Stripe and are fully protected by the UK Consumer Direct Debit Guarantee. You receive advance notice prior to any collection, and you are entitled to an immediate refund from your bank in the unlikely event of any error.</p>
             </div>
             <div style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0;">
               <h3 style="color: #0d9488; margin-top: 0; font-weight: bold;">When will payment be collected?</h3>
-              <p style="color: #475569; margin-bottom: 0;">When you set up a Direct Debit mandate with SeniorEase through our secure partner GoCardless, your first monthly payment is typically collected within 3 to 5 working days after mandate confirmation. Subsequent monthly payments are automatically collected on or around the same date each month. You will always receive an automated email confirmation prior to any funds being debited from your bank account.</p>
+              <p style="color: #475569; margin-bottom: 0;">When you register, Stripe emails your invoice (due within 7 days). Setting up a Direct Debit mandate does not collect money immediately from your bank account. Once you submit your BACS Direct Debit details on the Stripe invoice, your first monthly payment is initiated and Stripe Bacs takes approximately 7 business days to confirm when setting up a new mandate (around 4 business days with an existing mandate). Your membership activates once payment confirmation completes, and subsequent monthly payments are collected on or around the same monthly date with advance email notice.</p>
             </div>
             <div style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0;">
-              <h3 style="color: #0d9488; margin-top: 0; font-weight: bold;">How do I cancel my subscription and Direct Debit?</h3>
-              <p style="color: #475569; margin-bottom: 0;">Cancelling your subscription is simple, transparent, and hassle-free. You can cancel at any time through your SeniorEase My Account dashboard, by emailing support@seniorease.com, or by calling +44 (0) 330 401 0019. Cancellations take effect at the end of your current paid billing period (with full access until that date), and we cancel your Stripe Bacs Direct Debit mandate so no further automated payments are taken afterward. Furthermore, you retain the absolute right under UK banking rules to cancel the Direct Debit instruction directly with your bank or building society at any time.</p>
+              <h3 style="color: #0d9488; margin-top: 0; font-weight: bold;">How do I cancel my subscription vs cancelling Direct Debit at my bank?</h3>
+              <p style="color: #475569; margin-bottom: 0;">Cancelling your SeniorEase subscription (via your My Account dashboard, emailing support@senioreease.com, or calling +44 (0) 330 401 0019) ends your membership at the end of your current paid billing period and instructs Stripe to stop future collections. By contrast, cancelling a Direct Debit instruction directly at your bank stops bank collections immediately under UK banking rules, but does not automatically notify SeniorEase — so please also cancel with us directly so your billing record stays up to date.</p>
             </div>
             <div style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0;">
               <h3 style="color: #0d9488; margin-top: 0; font-weight: bold;">Will I receive advance notice before collections?</h3>
-              <p style="color: #475569; margin-bottom: 0;">Yes, absolutely! In strict accordance with the UK Direct Debit Guarantee and GoCardless banking protocols, you will always receive advance notification by email (typically 3 working days prior) before any payment is collected from your bank account. This advance notice clearly states the collection amount, due date, and mandate reference number, ensuring total financial clarity and peace of mind.</p>
+              <p style="color: #475569; margin-bottom: 0;">Yes, absolutely! In strict accordance with the UK Direct Debit Guarantee and Stripe Bacs banking protocols, you will always receive advance notification by email (typically 3 working days prior) before any payment is collected from your bank account. This advance notice clearly states the collection amount, due date, and mandate reference number, ensuring total financial clarity and peace of mind.</p>
             </div>
             <div style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0;">
               <h3 style="color: #0d9488; margin-top: 0; font-weight: bold;">What is the Direct Debit Guarantee?</h3>
-              <p style="color: #475569; margin-bottom: 0;">The Direct Debit Guarantee is offered by all UK banks and building societies that accept instructions to pay Direct Debits. It protects you against incorrect payments: if an error is made in the payment of your Direct Debit by SeniorEase, GoCardless, or your bank, you are entitled to a full and immediate refund of the amount paid from your bank or building society. Additionally, if you receive a refund you are not entitled to, you must pay it back when requested.</p>
+              <p style="color: #475569; margin-bottom: 0;">The Direct Debit Guarantee is offered by all UK banks and building societies that accept instructions to pay Direct Debits. It protects you against incorrect payments: if an error is made in the payment of your Direct Debit by SeniorEase, Stripe, or your bank, you are entitled to a full and immediate refund of the amount paid from your bank or building society. Additionally, if you receive a refund you are not entitled to, you must pay it back when requested.</p>
             </div>
             <div style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0;">
               <h3 style="color: #0d9488; margin-top: 0; font-weight: bold;">Can I change my bank details or payment method later?</h3>
-              <p style="color: #475569; margin-bottom: 0;">Yes! If you change your bank account or wish to switch your payment method (for example, moving from debit card billing via Stripe to Direct Debit via GoCardless, or vice versa), simply log into your SeniorEase dashboard and visit the 'Billing & Payment Methods' section. From there, you can securely update your bank details or set up a new mandate without any interruption to your tech support coverage. Our team is also happy to assist you over the phone or by email if needed.</p>
+              <p style="color: #475569; margin-bottom: 0;">Yes! If you change your bank account or wish to switch your payment method (for example, moving from debit card billing via Stripe to Bacs Direct Debit via Stripe, or vice versa), simply log into your SeniorEase dashboard and visit the 'Billing & Payment Methods' section. From there, you can securely update your bank details or set up a new mandate without any interruption to your tech support coverage. Our team is also happy to assist you over the phone or by email if needed.</p>
             </div>
           </div>
         </main>
@@ -400,7 +408,7 @@ const routes = [
             <p style="font-size: 1.1rem; color: #334155; margin-bottom: 15px;"><strong>Telephone Support:</strong> <a href="tel:+443304010019" style="color: #0d9488; text-decoration: none; font-weight: 600;">+44 (0) 330 401 0019</a></p>
             <p style="font-size: 1.1rem; color: #334155; margin-bottom: 15px;"><strong>Email Support:</strong> <a href="mailto:support@senioreease.com" style="color: #0d9488; text-decoration: none; font-weight: 600;">support@senioreease.com</a></p>
             <p style="font-size: 1.1rem; color: #334155; margin-bottom: 15px;"><strong>Business Address:</strong> SeniorEase, 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
-            <p style="font-size: 1.1rem; color: #334155; margin-bottom: 0;"><strong>Office Hours:</strong> Monday - Friday, 9:00 AM - 5:00 PM GMT</p>
+            <p style="font-size: 1.1rem; color: #334155; margin-bottom: 0;"><strong>Office Hours:</strong> Monday to Friday, 9:00 AM – 5:30 PM (UK Time, GMT/BST)</p>
           </div>
         </main>
         ${footerHTML}
@@ -447,7 +455,7 @@ const routes = [
             <li>We reserve the right to change subscription pricing with at least 30 days' written notice before the change takes effect for existing subscribers.</li>
           </ul>
           <h2>4. Cancellations and Refunds</h2>
-          <p>You may cancel your subscription at any time through your My Account dashboard, by emailing support@seniorease.com, or by calling +44 (0) 330 401 0019, with zero cancellation fees. Unless you are exercising your 14-day statutory cooling-off right, cancellations take effect at the end of your current paid billing period—you retain full access until that date, and no further recurring payments will be taken afterward. Full cancellation and refund terms are set out in our separate Refund & Cancellation Policy, which forms part of these Terms.</p>
+          <p>You may cancel your subscription at any time through your My Account dashboard, by emailing support@senioreease.com, or by calling +44 (0) 330 401 0019, with zero cancellation fees. Unless you are exercising your 14-day statutory cooling-off right, cancellations take effect at the end of your current paid billing period—you retain full access until that date, and no further recurring payments will be taken afterward. Full cancellation and refund terms are set out in our separate Refund & Cancellation Policy, which forms part of these Terms.</p>
           <h2>5. Customer Responsibilities</h2>
           <p>You agree to:</p>
           <ul>
@@ -583,8 +591,9 @@ const routes = [
           <p>Our free introductory call carries no charge and no obligation to continue. No refund is applicable as no payment is taken.</p>
           <h2>2. Cancelling a Subscription</h2>
           <ul>
-            <li>You may cancel your subscription at any time by logging into your My Account dashboard, emailing support@seniorease.com, or calling +44 (0) 330 401 0019.</li>
+            <li>You may cancel your subscription at any time by logging into your My Account dashboard, emailing support@senioreease.com, or calling +44 (0) 330 401 0019.</li>
             <li>Cancellations are confirmed promptly and take effect at the end of your current paid billing period. You will continue to have full access to your Services until that date, and no further payments will be taken afterward (any recurring card billing or Stripe BACS Direct Debit mandate is cancelled so no future collections occur).</li>
+            <li><strong>Cancelling at your bank vs cancelling with SeniorEase:</strong> Cancelling a Direct Debit instruction directly with your bank stops future bank collections immediately under UK banking rules, but does not automatically notify SeniorEase — please cancel through SeniorEase directly as well so your membership ends cleanly.</li>
             <li>SeniorEase operates on flexible month-to-month plans with no minimum-term lock-in contracts and no cancellation fees.</li>
           </ul>
           <h2>3. Cooling-Off Period (Right to Cancel)</h2>
@@ -644,7 +653,7 @@ const routes = [
           </ul>
           <h2>3. Support Hours</h2>
           <ul>
-            <li><strong>Standard support hours:</strong> Monday to Friday, 9:00 AM – 5:00 PM GMT/BST</li>
+            <li><strong>Standard support hours:</strong> Monday to Friday, 9:00 AM – 5:30 PM (UK Time, GMT/BST)</li>
             <li>Support requests received outside these hours will be addressed on the next business day.</li>
             <li>Scheduled tutoring sessions may be booked within standard support hours, subject to availability.</li>
           </ul>

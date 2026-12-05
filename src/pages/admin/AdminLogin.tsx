@@ -47,6 +47,7 @@ export default function AdminLogin() {
         normalizedInput === 'admin' ||
         normalizedInput === 'demo' ||
         normalizedInput === 'yashkumars@gmail.com' ||
+        normalizedInput === 'admin@senioreease.com' ||
         normalizedInput === 'admin@seniorease.com';
 
       const isValidAdminPass = 
@@ -58,7 +59,7 @@ export default function AdminLogin() {
         addDoc(collection(db, 'loginLogs'), {
           customerName: 'Administrator',
           customerId: 'ADMIN-PORTAL',
-          email: normalizedInput.includes('@') ? normalizedInput : 'admin@seniorease.com',
+          email: normalizedInput.includes('@') ? normalizedInput : 'admin@senioreease.com',
           source: 'Admin Portal Login',
           timestamp: serverTimestamp()
         }).catch(err => console.warn('Admin log write warning:', err));
@@ -86,7 +87,7 @@ export default function AdminLogin() {
       const user = result.user;
 
       const userEmail = user.email?.toLowerCase() || '';
-      const isSuperAdmin = userEmail === 'yashkumars@gmail.com' || userEmail === 'admin@seniorease.com';
+      const isSuperAdmin = userEmail === 'yashkumars@gmail.com' || userEmail === 'admin@senioreease.com' || userEmail === 'admin@seniorease.com';
       const adminDoc = await getDoc(doc(db, 'admins', user.uid));
 
       let isEmailAdmin = false;

@@ -90,6 +90,10 @@ export default function Home() {
                 <CheckCircle2 size={14} className="text-teal-700 shrink-0" /> 
                 <span>UK-focused service</span>
               </span>
+              <span className="flex items-center gap-1.5 bg-white px-3.5 py-2 rounded-full border border-gray-100 shadow-sm">
+                <CheckCircle2 size={14} className="text-teal-700 shrink-0" /> 
+                <span>Mon–Fri, 9:00 AM – 5:30 PM (UK Time)</span>
+              </span>
             </div>
           </div>
         </div>
@@ -272,7 +276,7 @@ Through our portal, you can request educate on common everyday tasks such as:</p
                 {[
                   { title: 'Friendly, Respectful Support', desc: 'We treat every older adult with patience and dignity, explaining things simply without any confusing technical jargon.' },
                   { title: 'Clear Monthly Plans', desc: 'Simple, transparent pricing with no hidden surprises, setup fees, or unexpected charges.' },
-                  { title: 'UK-Focused Support Model', desc: 'Our service is tailored to the needs of UK seniors, understanding local services, apps, and common concerns.' },
+                  { title: 'UK-Focused Support Model', desc: 'Our UK-based team is available Monday to Friday, 9:00 AM – 5:30 PM (UK Time, GMT/BST), understanding local services, apps, and common concerns.' },
                   { title: 'Learning via Phone, WhatsApp & Email', desc: 'We offer support through the channels you already use and feel most comfortable with.' },
                   { title: 'Family-Friendly Communication', desc: 'We keep adult children in the loop when needed, providing peace of mind for the whole family.' },
                   { title: 'Easy Cancellation', desc: 'No long-term contracts. You can easily cancel your membership at any time before your next billing date.' },

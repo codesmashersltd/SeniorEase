@@ -18,12 +18,12 @@ export default function Terms() {
             <p className="font-semibold text-gray-900">Company Name: SeniorEase</p>
             <p className="font-semibold text-gray-900">Registered/Trading Address: 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
             <p className="font-semibold text-gray-900">
-              Contact: <a href="mailto:support@seniorease.com" className="text-teal-600 hover:underline">support@seniorease.com</a> | <a href="tel:+443304010019" className="text-teal-600 hover:underline">+44 (0) 330 401 0019</a>
+              Contact: <a href="mailto:support@senioreease.com" className="text-teal-600 hover:underline">support@senioreease.com</a> | <a href="tel:+443304010019" className="text-teal-600 hover:underline">+44 (0) 330 401 0019</a>
             </p>
           </div>
 
           <p className="text-lg leading-relaxed text-gray-700">
-            These Terms & Conditions ("Terms") govern your access to and use of the SeniorEase website (<a href="https://www.seniorease.com" className="text-teal-600 hover:underline" target="_blank" rel="noopener noreferrer">seniorease.com</a>) and the digital technology learning and support services we provide ("Services"). By registering for an account, booking a session, or purchasing a subscription, you agree to be bound by these Terms. If you do not agree, please do not use our Services.
+            These Terms & Conditions ("Terms") govern your access to and use of the SeniorEase website (<a href="https://www.senioreease.com" className="text-teal-600 hover:underline" target="_blank" rel="noopener noreferrer">senioreease.com</a>) and the digital technology learning and support services we provide ("Services"). By registering for an account, booking a session, or purchasing a subscription, you agree to be bound by these Terms. If you do not agree, please do not use our Services.
           </p>
 
           <hr className="border-gray-200" />
@@ -72,7 +72,7 @@ export default function Terms() {
           <section>
             <h2 className="text-2xl font-bold text-gray-900 mb-4">4. Cancellations and Refunds</h2>
             <p className="mb-3">
-              You may cancel your subscription at any time through your My Account dashboard, by emailing <a href="mailto:support@seniorease.com" className="text-teal-600 hover:underline font-medium">support@seniorease.com</a>, or by calling <a href="tel:+443304010019" className="text-teal-600 hover:underline font-medium">+44 (0) 330 401 0019</a>, with zero cancellation fees. Unless you are exercising your 14-day statutory cooling-off right, cancellations take effect at the end of your current paid billing period—you retain full access until that date, and no further recurring payments will be taken afterward.
+              You may cancel your subscription at any time through your My Account dashboard, by emailing <a href="mailto:support@senioreease.com" className="text-teal-600 hover:underline font-medium">support@senioreease.com</a>, or by calling <a href="tel:+443304010019" className="text-teal-600 hover:underline font-medium">+44 (0) 330 401 0019</a>, with zero cancellation fees. Unless you are exercising your 14-day statutory cooling-off right, cancellations take effect at the end of your current paid billing period—you retain full access until that date, and no further recurring payments will be taken afterward.
             </p>
             <p>
               Full cancellation and refund terms—including the 14-day cooling-off period under the UK Consumer Contracts Regulations 2013—are set out in our separate <Link to="/refund" className="text-teal-600 hover:underline font-medium">Refund & Cancellation Policy</Link>, which forms part of these Terms.
@@ -96,7 +96,7 @@ export default function Terms() {
           <section>
             <h2 className="text-2xl font-bold text-gray-900 mb-4">6. Family Notifications</h2>
             <p>
-              Where enabled, SeniorEase may share training logs and learning progress with a nominated family member or carer, solely for the purpose of providing reassurance and support. This feature requires the explicit consent of the senior customer and can be switched off at any time by contacting <a href="mailto:support@seniorease.com" className="text-teal-600 hover:underline font-medium">support@seniorease.com</a>.
+              Where enabled, SeniorEase may share training logs and learning progress with a nominated family member or carer, solely for the purpose of providing reassurance and support. This feature requires the explicit consent of the senior customer and can be switched off at any time by contacting <a href="mailto:support@senioreease.com" className="text-teal-600 hover:underline font-medium">support@senioreease.com</a>.
             </p>
           </section>
 
@@ -182,7 +182,7 @@ export default function Terms() {
             </p>
             <div className="bg-teal-50/50 p-6 rounded-2xl border border-teal-100/50 space-y-1">
               <p className="font-bold text-teal-900 mb-2">SeniorEase</p>
-              <p><span className="font-semibold text-teal-800">Email:</span> <a href="mailto:support@seniorease.com" className="text-teal-700 hover:underline">support@seniorease.com</a></p>
+              <p><span className="font-semibold text-teal-800">Email:</span> <a href="mailto:support@senioreease.com" className="text-teal-700 hover:underline">support@senioreease.com</a></p>
               <p><span className="font-semibold text-teal-800">Phone:</span> <a href="tel:+443304010019" className="text-teal-700 hover:underline">+44 (0) 330 401 0019</a></p>
               <p><span className="font-semibold text-teal-800">Address:</span> SeniorEase, 14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX</p>
             </div>

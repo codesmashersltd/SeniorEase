@@ -101,7 +101,7 @@ export default function MyAccount() {
         await addDoc(collection(db, 'loginLogs'), {
           customerName: 'Demo User',
           customerId: 'DEMO',
-          email: 'demo@seniorease.com',
+          email: 'demo@senioreease.com',
           source: 'Web Dashboard Login (Demo)',
           timestamp: serverTimestamp()
         });
@@ -133,7 +133,7 @@ export default function MyAccount() {
       
       // Strict status check for deactivated / suspended accounts
       if (customerData.status === 'Deactivated' || customerData.status === 'Suspended') {
-        setError(`Your account has been deactivated / suspended by administration.${customerData.statusReason ? ` Reason: ${customerData.statusReason}.` : ''} Please contact support at support@seniorease.com.`);
+        setError(`Your account has been deactivated / suspended by administration.${customerData.statusReason ? ` Reason: ${customerData.statusReason}.` : ''} Please contact support at support@senioreease.com.`);
         setLoading(false);
         return;
       }

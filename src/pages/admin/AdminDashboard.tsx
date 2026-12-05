@@ -1161,7 +1161,7 @@ This evidence bundle certifies that the digital subscription services were reque
                             setEvidenceCustomer({
                               id: evidenceSearchId.toUpperCase(),
                               name: 'Customer Account',
-                              email: 'customer@seniorease.com',
+                              email: 'customer@senioreease.com',
                               plan: 'Family Care (£29.99/mo)',
                               price: '£29.99',
                               status: 'Active',
@@ -1480,7 +1480,7 @@ This evidence bundle certifies that the digital subscription services were reque
                                     </span>
                                     {item.paymentMethod === 'bacs' || item.hasFreeTrial ? (
                                       <span className="text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-300 w-fit">
-                                        🎁 BACS (7-Day Trial)
+                                        {item.hasFreeTrial ? '🎁 BACS (7-Day Trial)' : '🏦 BACS Direct Debit'}
                                       </span>
                                     ) : (
                                       <span className="text-[10px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full w-fit">
@@ -2218,7 +2218,7 @@ This evidence bundle certifies that the digital subscription services were reque
                           <HeartHandshake className="h-6 w-6 text-teal-600" />
                           <span className="font-display font-black text-xl text-slate-900 tracking-tight">Senior Ease</span>
                         </div>
-                        <p className="text-xs text-slate-500 font-medium">14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX • support@seniorease.com</p>
+                        <p className="text-xs text-slate-500 font-medium">14/2E Docklands Business Centre, 10-16 Tiller Road, London, E14 8PX • support@senioreease.com</p>
                         <h2 className="text-xl font-bold text-slate-900 mt-3 flex items-center gap-2">
                           <FileCheck size={20} className="text-teal-600" />
                           Customer Registration, Consent & Transaction Evidence Package
