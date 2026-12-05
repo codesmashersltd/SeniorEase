@@ -47,8 +47,7 @@ export default function AdminLogin() {
         normalizedInput === 'admin' ||
         normalizedInput === 'demo' ||
         normalizedInput === 'yashkumars@gmail.com' ||
-        normalizedInput === 'admin@senioreease.com' ||
-        normalizedInput === 'admin@seniorease.com';
+        normalizedInput === 'admin@senioreease.com';
 
       const isValidAdminPass = 
         cleanPassword === validPass || 
@@ -87,7 +86,7 @@ export default function AdminLogin() {
       const user = result.user;
 
       const userEmail = user.email?.toLowerCase() || '';
-      const isSuperAdmin = userEmail === 'yashkumars@gmail.com' || userEmail === 'admin@senioreease.com' || userEmail === 'admin@seniorease.com';
+      const isSuperAdmin = userEmail === 'yashkumars@gmail.com' || userEmail === 'admin@senioreease.com';
       const adminDoc = await getDoc(doc(db, 'admins', user.uid));
 
       let isEmailAdmin = false;
